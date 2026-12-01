@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sai Andem — Product Designer</title>
+<meta name="description" content="Product designer focused on operational systems, enterprise workflows, and scalable user experiences. Selected work for stadium-scale operations, enterprise compliance, mobility, community, and consumer products." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#fbfaf7;
+    --bg-soft:#f4f3ef;
+    --bg-elev:#ffffff;
+    --ink:#1a1a1a;
+    --ink-soft:#5a5a58;
+    --ink-mute:#8a8a86;
+    --hair:#e3e1db;
+    --accent:#1a1a1a;
+    --radius:4px;
+    --max:1180px;
+    --sans:"Inter Tight", system-ui, -apple-system, sans-serif;
+    --mono:"JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    --serif:"Instrument Serif", ui-serif, Georgia, serif;
+  }
+  *{box-sizing:border-box;border-color:var(--hair)}
+  html,body{margin:0;padding:0}
+  html{scroll-behavior:smooth;background:var(--bg)}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:var(--sans);line-height:1.55;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    font-feature-settings:"ss01","cv11";
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  ::selection{background:var(--ink);color:var(--bg)}
+
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  @media (min-width:768px){.wrap{padding:0 32px}}
+
+  /* tokens */
+  .mono{font-family:var(--mono)}
+  /* removed italics globally */
+  .serif{font-family:var(--serif);font-style:normal;font-weight:400;letter-spacing:-.01em}
+  .eyebrow{font-family:var(--mono);font-size:.7rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-mute)}
+  .display{font-family:var(--sans);font-weight:600;letter-spacing:-.035em;line-height:1.02;color:var(--ink)}
+  .lede{font-size:1.125rem;color:var(--ink-soft);line-height:1.65}
+  .hair{border-top:1px solid var(--hair)}
+  .pill{display:inline-flex;align-items:center;font-family:var(--mono);font-size:.68rem;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);border:1px solid var(--hair);border-radius:999px;padding:.3rem .7rem;background:rgba(255,255,255,.7)}
+  .stat-number{font-family:var(--sans);font-weight:600;letter-spacing:-.045em;font-size:clamp(2.25rem,4.5vw,3.75rem);line-height:1;color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.25rem;border-radius:var(--radius);font-size:.9rem;font-weight:500;border:1px solid var(--ink);background:var(--ink);color:var(--bg);transition:opacity .15s ease, transform .15s ease}
+  .btn:hover{opacity:.88}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--hair)}
+  .btn.ghost:hover{border-color:var(--ink-soft);background:var(--bg-soft)}
+  .nav-link{font-size:.875rem;color:var(--ink-soft);transition:color .15s ease}
+  .nav-link:hover{color:var(--ink)}
+  .card{display:block;background:var(--bg-soft);border:1px solid var(--hair);border-radius:10px;overflow:hidden;transition:border-color .2s ease, background .2s ease}
+  .card:hover{border-color:#bcbab3;background:var(--bg-elev)}
+
+  /* NAV */
+  header.nav{position:sticky;top:0;z-index:50;background:rgba(251,250,247,.8);backdrop-filter:blur(10px) saturate(180%);border-bottom:1px solid var(--hair)}
+  header.nav .row{display:flex;align-items:center;justify-content:space-between;height:56px}
+  header.nav .brand{display:flex;align-items:center;gap:8px;font-weight:600;letter-spacing:-.01em;font-size:15px}
+  header.nav .brand .dot{width:8px;height:8px;border-radius:999px;background:var(--ink)}
+  header.nav nav{display:none;gap:28px}
+  @media (min-width:768px){header.nav nav{display:flex}}
+  .nav-actions{display:flex;align-items:center;gap:8px}
+  .nav-actions .resume{display:none}
+  @media (min-width:640px){.nav-actions .resume{display:inline}}
+
+  /* HERO */
+  .hero{padding:0 24px;min-height:100dvh;display:flex;flex-direction:column;justify-content:center}
+  @media (min-width:768px){.hero{padding:0 32px}}
+  .hero-inner{max-width:var(--max);margin:0 auto;width:100%;display:grid;grid-template-columns:1fr;gap:40px;align-items:center}
+  @media (min-width:1024px){.hero-inner{grid-template-columns:repeat(12,1fr);gap:48px}}
+  .hero-text{grid-column:span 1}
+  @media (min-width:1024px){.hero-text{grid-column:span 7}}
+  .hero-img{display:flex;justify-content:center}
+  @media (min-width:1024px){.hero-img{grid-column:span 5;justify-content:flex-end}}
+  .hero-img img{max-width:380px;width:100%;height:auto;user-select:none}
+  .hero h1{font-size:clamp(2.2rem,6vw,4.8rem);max-width:18ch;margin:0 0 1.25rem}
+  .hero .pill-row{display:flex;align-items:center;gap:8px;margin-bottom:1.5rem}
+  .hero .pill .dot{width:6px;height:6px;border-radius:999px;background:var(--ink);margin-right:8px}
+  .hero p.lede{max-width:36rem;margin:0 0 2rem}
+  .hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+
+  /* SECTION */
+  section.block{border-top:1px solid var(--hair);padding:80px 24px}
+  @media (min-width:768px){section.block{padding:112px 32px}}
+  .section-inner{max-width:var(--max);margin:0 auto}
+  .section-soft{background:var(--bg-soft)}
+
+  /* SELECTED WORK */
+  .work-head{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:48px}
+  .work-head h2{font-size:clamp(1.8rem,3.2vw,2.4rem);margin:0;max-width:30ch}
+
+  .featured{display:grid;grid-template-columns:1fr;margin-bottom:24px}
+  @media (min-width:1024px){.featured{grid-template-columns:7fr 5fr}}
+  .featured .img-side{aspect-ratio:16/10;background:var(--bg);border-bottom:1px solid var(--hair);overflow:hidden}
+  @media (min-width:1024px){.featured .img-side{aspect-ratio:auto;border-bottom:0;border-right:1px solid var(--hair)}}
+  .featured .img-side img{width:100%;height:100%;object-fit:cover;opacity:.95}
+  .featured:hover .img-side img{opacity:1}
+  .featured .body{padding:28px 28px;display:flex;flex-direction:column}
+  @media (min-width:768px){.featured .body{padding:36px}}
+  .featured .body .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+  .featured h3{font-size:clamp(1.6rem,2.4vw,2rem);font-family:var(--sans);font-weight:600;letter-spacing:-.035em;line-height:1.02;margin:0 0 4px}
+  .featured .sub{
+  font-family: var(--sans);
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--ink-soft);
+}
+  .featured .summary{font-size:14.5px;color:var(--ink-soft);line-height:1.6;margin:0 0 24px}
+  .featured .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:24px}
+  .featured .metrics{margin-top:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;border-top:1px solid var(--hair);padding-top:20px}
+  .featured .metrics .v{font-family:var(--mono);font-size:14px;font-weight:500;color:var(--ink);margin:0}
+  .featured .metrics .l{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-mute);margin:4px 0 0}
+
+  .grid-2{display:grid;grid-template-columns:1fr;gap:24px}
+  @media (min-width:768px){.grid-2{grid-template-columns:repeat(2,1fr)}}
+  .grid-2 .card .img-side{aspect-ratio:16/10;background:var(--bg);border-bottom:1px solid var(--hair);overflow:hidden}
+  .grid-2 .card .img-side img{width:100%;height:100%;object-fit:cover;opacity:.9}
+  .grid-2 .card:hover .img-side img{opacity:1}
+  .grid-2 .card .body{padding:24px;display:flex;flex-direction:column;flex:1}
+  @media (min-width:768px){.grid-2 .card .body{padding:28px}}
+  .grid-2 .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+  .grid-2 h3{font-family:var(--sans);font-weight:600;letter-spacing:-.035em;font-size:1.5rem;margin:0 0 4px}
+  .grid-2 .sub {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  margin: 6px 0 12px;
+}  .grid-2 .summary{font-size:14px;color:var(--ink-soft);line-height:1.6;margin:0 0 20px}
+  .grid-2 .tags{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px}
+
+  /* IMPACT */
+  .impact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--hair);border:1px solid var(--hair);border-radius:6px;overflow:hidden}
+  @media (min-width:768px){.impact-grid{grid-template-columns:repeat(4,1fr)}}
+  .impact-grid > div{background:var(--bg-elev);padding:28px}
+  @media (min-width:768px){.impact-grid > div{padding:32px}}
+  .impact-grid .l{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-mute);margin:12px 0 0}
+
+  /* PRINCIPLES */
+  .approach-head{display:grid;grid-template-columns:1fr;gap:40px;margin-bottom:56px}
+  @media (min-width:1024px){.approach-head{grid-template-columns:5fr 1fr 6fr}}
+  .approach-head h2{font-size:clamp(1.8rem,3.2vw,2.4rem);margin:0}
+  .principles{display:grid;grid-template-columns:1fr;gap:1px;background:var(--hair);border:1px solid var(--hair);border-radius:6px;overflow:hidden}
+  @media (min-width:768px){.principles{grid-template-columns:repeat(2,1fr)}}
+  @media (min-width:1024px){.principles{grid-template-columns:repeat(4,1fr)}}
+  .principles > div{background:var(--bg-elev);padding:28px;display:flex;flex-direction:column}
+  .principles .k{font-family:var(--mono);font-size:.75rem;color:var(--ink);margin-bottom:20px}
+  .principles h3{font-size:1rem;font-weight:600;letter-spacing:-.01em;margin:0 0 12px}
+  .principles p{font-size:13.5px;color:var(--ink-soft);line-height:1.6;margin:0}
+
+  /* PROCESS */
+  .process h2{font-size:clamp(1.8rem,3.2vw,2.4rem);margin:12px 0 48px;max-width:28ch}
+  .process-steps{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+  @media (min-width:768px){.process-steps{gap:20px}}
+  .step{display:flex;align-items:center;gap:12px;background:var(--bg-elev);border:1px solid var(--hair);border-radius:var(--radius);padding:12px 20px}
+  .step .k{font-family:var(--mono);font-size:11px;color:var(--ink-mute)}
+  .step .t{font-size:14px;font-weight:500}
+  .arrow{font-family:var(--mono);color:var(--ink-mute);font-size:14px}
+
+  /* ABOUT */
+  .about{display:grid;grid-template-columns:1fr;gap:40px}
+  @media (min-width:1024px){.about{grid-template-columns:7fr 1fr 4fr}}
+  .about h2{font-size:clamp(1.8rem,3.2vw,2.4rem);margin:12px 0 24px;max-width:18ch}
+  .about-aside{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+  @media (min-width:1024px){.about-aside{grid-template-columns:1fr;border-left:1px solid var(--hair);padding-left:40px}}
+  .about-aside .v{font-size:14px;font-weight:500;margin:8px 0 0}
+
+  /* FOOTER */
+  footer.site{border-top:1px solid var(--hair);padding:40px 24px}
+  footer.site .row{max-width:var(--max);margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+  footer.site .mono{font-size:12px;color:var(--ink-mute)}
+  footer.site .links{display:flex;gap:20px}
+
+  .snap-container {
+            height: 100vh;
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory;
+            scroll-behavior: smooth;
+        }
+
+        .project-card {
+            height: 100vh;
+            width: 100%;
+            scroll-snap-align: start;
+            display: flex;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .image-container {
+            flex: 1.2;
+            height: 100%;
+            background-color: #e5e2df;
+            overflow: hidden;
+        }
+
+        .content-side {
+            flex: 0.8;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 10% 0 5%;
+            background: var(--bg-canvas);
+            z-index: 10;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            height: 150px;
+            margin-top: 2rem;
+        }
+
+        .serif { font-family: 'Playfair Display', serif; }
+        
+        .nav-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        .nav-dot.active {
+            background: var(--ink);
+            transform: scale(1.5);
+        }
+
+        @media (max-width: 1024px) {
+            .project-card { flex-direction: column; }
+            .image-container { flex: 1; min-height: 40vh; }
+            .content-side { flex: 1; padding: 2rem; justify-content: flex-start; }
+            .chart-container { height: 120px; }
+        }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap row">
+    <a class="brand" href="/"><span class="dot"></span> Sai Andem</a>
+    <nav>
+      <a class="nav-link" href="#work">Work</a>
+      <a class="nav-link" href="#approach">Approach</a>
+      <a class="nav-link" href="#about">About</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="nav-link resume" href="https://andem.in/Sai_Andem_Resume.pdf" target="_blank" rel="noreferrer">Resume</a>
+      <a class="btn" href="mailto:vathsavandem@gmail.com" style="padding:8px 12px;font-size:13px">Contact →</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <div class="pill-row">
+          <span class="pill"><span class="dot"></span>Available for UX/Product design roles</span>
+        </div>
+        <h1 class="display">I design operational systems that scale.</h1>
+        <p class="lede">I specialize in research-driven, 
+          WCAG 2.1 compliant digital products. My core expertise lies in Design Thinking and I leverage Figma, and Agile Delivery 
+          to translate complex ideas into measurable business performance.</p>
+        <div class="ctas">
+          <a class="btn" href="https://andem.in/Sai_Andem_Resume.pdf" target="_blank" rel="noreferrer">View Resume</a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/andem1" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a class="btn ghost" href="mailto:vathsavandem@gmail.com">Email</a>
+        </div>
+      </div>
+      <div class="hero-img">
+        <img src="https://andem.in/img/Andem-profile-pic-black.gif" alt="Sai Andem — hand-drawn portrait" onerror="this.style.display='none'" />
+      </div>
+    </div>
+  </section>
+
+  <!-- SELECTED WORK -->
+  <section id="work" class="block">
+    <div class="section-inner">
+      <div class="work-head">
+        <div>
+          <p class="eyebrow" style="margin:0 0 12px">Selected Work</p>
+          <h2 class="display">Five projects across operations, enterprise, and consumer.</h2>
+        </div>
+        <p class="mono" style="font-size:12px;color:var(--ink-mute);margin:0">2019 — 2026</p>
+      </div>
+
+      <!-- Featured -->
+      <a href="https://andem.in/PMR_Casestudy.html" target="_blank" rel="noreferrer" class="card featured">
+        <div class="img-side"><img src="https://andem.in/img/pmr/PMR-2.jpg" alt="Park My Ride — Real-Time Valet OS" loading="lazy" /></div>
+        <div class="body">
+          <div class="top">
+            <span class="mono" style="font-size:12px">/ 01 · Featured</span>
+            <span class="mono" style="font-size:11px;color:var(--ink-mute)">Case study →</span>
+          </div>
+          <h3>Park My Ride</h3>
+          <p class="sub">Real-Time Valet OS</p>
+          <p class="summary">PMR is a 3-sided valet parking system I designed to ease customer 
+            stress, streamline organizer ops, and simplify check-ins for attendants. I led end-to-end
+             UX design from research to real-time & offline-ready tools. Resulting in a 93% task success 
+             rate and a 60% drop in parking complaints.</p>
+          <div class="tags">
+            <span class="pill">Operations Systems</span>
+            <span class="pill">Mobile UX</span>
+            <span class="pill">Real-Time Infrastructure</span>
+          </div>
+          <div class="metrics">
+            <div><p class="v">−60%</p><p class="l">Panic reports</p></div>
+            <div><p class="v">−42%</p><p class="l">Ticket resolution</p></div>
+            <div><p class="v">+28%</p><p class="l">Operator NPS</p></div>
+          </div>
+        </div>
+      </a>
+
+      <!-- Grid of 4 -->
+      <div class="grid-2">
+        <a href="#" class="card">
+          <div class="img-side"><img src="img/bob.jpeg" alt="Complyn" loading="lazy" /></div>
+          <div class="body">
+            <div class="top"><span class="mono" style="font-size:12px">/ 02</span><span class="mono" style="font-size:11px;color:var(--ink-mute)">View →</span></div>
+            <h3>Complyn(Coming soon)</h3>
+            <p class="sub">Enterprise Compliance Platform</p>
+            <p class="summary">Redesigned a high-stakes compliance workflow into a structured decision system, clarifying ownership, surfacing risk, and reducing time-to-action for enterprise operators.</p>
+            <div class="tags"><span class="pill">Workflow Optimization</span><span class="pill">Decision Systems</span><span class="pill">Information Architecture</span></div>
+          </div>
+        </a>
+
+        <a href="https://andem.in/Ridecar_Casestudy.html" target="_blank" rel="noreferrer" class="card">
+          <div class="img-side"><img src="https://andem.in/img/111111111.png" alt="RideCar" loading="lazy" /></div>
+          <div class="body">
+            <div class="top"><span class="mono" style="font-size:12px">/ 03</span><span class="mono" style="font-size:11px;color:var(--ink-mute)">View →</span></div>
+            <h3>RideCar</h3>
+            <p class="sub">Mobility Platform</p>
+            <p class="summary">Redesigning and Migrating from WordPress to Webflow with a focus on accessibility, performance and visual clarity.</p>
+            <div class="tags"><span class="pill">Operational UX</span><span class="pill">Service Ecosystem</span><span class="pill">Mobile Tooling</span></div>
+          </div>
+        </a>
+
+        <a href="https://andem.in/bambus.html" target="_blank" rel="noreferrer" class="card">
+          <div class="img-side"><img src="https://andem.in/img/bambus_multidevice.jpg" alt="Bambus" loading="lazy" /></div>
+          <div class="body">
+            <div class="top"><span class="mono" style="font-size:12px">/ 04</span><span class="mono" style="font-size:11px;color:var(--ink-mute)">View →</span></div>
+            <h3>Bambus</h3>
+            <p class="sub">Community · E-commerce</p>
+            <p class="summary">Platform-level interaction system for community engagement, designed to scale social interactions without sacrificing structural clarity.</p>
+            <div class="tags"><span class="pill">Engagement Systems</span><span class="pill">Social UX</span><span class="pill">Platform Thinking</span></div>
+          </div>
+        </a>
+
+        <a href="https://andem.in/concertBuddy.html" target="_blank" rel="noreferrer" class="card">
+          <div class="img-side"><img src="https://andem.in/img/cb1.png" alt="Concert Buddy" loading="lazy" /></div>
+          <div class="body">
+            <div class="top"><span class="mono" style="font-size:12px">/ 05</span><span class="mono" style="font-size:11px;color:var(--ink-mute)">View →</span></div>
+            <h3>Concert Buddy</h3>
+            <p class="sub">UX Research · Design · Prototyping</p>
+            <p class="summary">Research-driven mobile companion for live events, designed around emotional UX moments and validated with field interviews and Maze rounds.</p>
+            <div class="tags"><span class="pill">Mobile Product Design</span><span class="pill">Fan Experience</span><span class="pill">Research</span></div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW I WORK -->
+  <section id="approach" class="block">
+    <div class="section-inner">
+      <div class="approach-head">
+        <div>
+          <p class="eyebrow" style="margin:0 0 12px">How I Work</p>
+          <h2 class="display">Four operating principles.</h2>
+        </div>
+        <div></div>
+        <p class="lede" style="margin:0">
+          <br>A senior product designer's job is to remove ambiguity.</p>
+      </div>
+      <div class="principles">
+        <div><span class="k mono">/ 01</span><h3>Systems First</h3><p>I design across surfaces that share state — customer, operator, admin — so outcomes survive contact with real operations.</p></div>
+        <div><span class="k mono">/ 02</span><h3>Research in Context</h3><p>Field shadowing and operator interviews drive the model. Decisions are grounded in evidence, not opinion.</p></div>
+        <div><span class="k mono">/ 03</span><h3>Cross-functional Collaboration</h3><p>I work as a partner to PM, engineering, and ops — owning the hand-off, the ceremonies, and the tradeoffs through release.</p></div>
+        <div><span class="k mono">/ 04</span><h3>Fast Iteration</h3><p>Small bets, instrumented. Ship, measure, refactor — without losing the integrity of the system underneath.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="block">
+    <div class="section-inner about">
+      <div>
+        <p class="eyebrow" style="margin:0 0 12px">About</p>
+        <h2 class="display">Architect turned product designer.</h2>
+        <p class="lede" style="max-width:36rem;margin:0 0 32px">Focused on complex operational systems, mobile UX, and scalable workflows. Currently pursuing full-time roles in the US.</p>
+        <div class="ctas" style="display:flex;flex-wrap:wrap;gap:12px">
+          <a class="btn" href="https://andem.in/Sai_Andem_Resume.pdf" target="_blank" rel="noreferrer">View Resume</a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/andem1" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a class="btn ghost" href="mailto:vathsavandem@gmail.com">Email</a>
+        </div>
+      </div>
+      <div></div>
+      <aside class="about-aside">
+        <div><p class="eyebrow" style="margin:0">Role</p><p class="v">Senior / Staff Product Designer</p></div>
+        <div><p class="eyebrow" style="margin:0">Based</p><p class="v">USA · Remote-friendly</p></div>
+        <div><p class="eyebrow" style="margin:0">Focus</p><p class="v">Enterprise · Operations · Consumer</p></div>
+        <div><p class="eyebrow" style="margin:0">Stack</p><p class="v">Figma · FigJam · Maze · Jira</p></div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="row">
+    <p class="mono" style="margin:0">© 2026 Sai Andem</p>
+    <div class="links">
+      <a class="nav-link" href="https://www.linkedin.com/in/andem1" target="_blank" rel="noreferrer">LinkedIn</a>
+      <a class="nav-link" href="mailto:vathsavandem@gmail.com">vathsavandem@gmail.com</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,1625 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sai Andem — Product Designer</title>
+<meta name="description" content="Product designer with an architectural background focused on digital & industrial systems, operational tools, and enterprise user experiences." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;800&display=swap" rel="stylesheet" />
+
+<style>
+  :root {
+    --bg: #faf9f6; /* Warm paper canvas background */
+    --surface-subtle: #f3f1ec;
+    --ink: #000000; /* Crisp pure ink black */
+    --ink-soft: #333331; /* Dark charcoal body text */
+    --ink-mute: #706f6c; /* Muted metadata typography */
+    --border: #e3e1db; /* Thin page rule lines */
+
+    --font-family: "Inter", system-ui, -apple-system, sans-serif;
+    --weight-reg: 400;
+    --weight-heavy: 800;
+    --max-width: 840px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg);
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-family);
+    font-weight: var(--weight-reg);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    padding: 0 24px;
+  }
+
+  /* Document Layout Shell */
+  .doc-container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 64px 0 120px 0;
+  }
+
+  @media (max-width: 768px) {
+    .doc-container {
+      padding: 32px 0 80px 0;
+    }
+  }
+
+  /* Typography System */
+  h1, h2, h3, h4 {
+    font-weight: var(--weight-heavy);
+    color: var(--ink);
+    letter-spacing: -0.03em;
+  }
+
+  .section-title {
+    font-size: 0.75rem;
+    font-weight: var(--weight-heavy);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink);
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--ink);
+    margin-bottom: 32px;
+  }
+
+  .meta-label {
+    font-size: 0.75rem;
+    font-weight: var(--weight-heavy);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-mute);
+  }
+
+  .meta-value {
+    font-size: 0.85rem;
+    font-weight: var(--weight-reg);
+    color: var(--ink-soft);
+  }
+
+  .body-text {
+    font-size: 1rem;
+    font-weight: var(--weight-reg);
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+    transition: opacity 0.15s ease;
+  }
+
+  a:hover {
+    opacity: 0.75;
+  }
+
+  /* Header (Letterhead Format) */
+  header.letterhead {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 32px;
+    margin-bottom: 48px;
+  }
+
+  header.letterhead .identity {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  header.letterhead .identity .name {
+    font-weight: var(--weight-heavy);
+    font-size: 1rem;
+    letter-spacing: -0.02em;
+  }
+
+  header.letterhead nav {
+    display: flex;
+    gap: 20px;
+  }
+
+  header.letterhead nav a {
+    font-size: 0.75rem;
+    font-weight: var(--weight-heavy);
+    letter-spacing: 0.05em;
+    color: var(--ink-soft);
+  }
+
+  /* Hero Section */
+  .hero-section {
+    margin-bottom: 56px;
+  }
+
+  .portrait-wrapper {
+    width: 100%;
+    height: 360px;
+    position: relative;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--bg);
+  }
+
+  /* RECRUITER OVERVIEW SECTION (00) */
+  .overview-section {
+    margin-bottom: 64px;
+  }
+
+  .overview-lead {
+    font-size: 1.35rem;
+    font-weight: var(--weight-heavy);
+    letter-spacing: -0.02em;
+    line-height: 1.35;
+    margin-bottom: 20px;
+    color: var(--ink);
+  }
+
+  .overview-body {
+    font-size: 0.98rem;
+    color: var(--ink-soft);
+    line-height: 1.65;
+    margin-bottom: 28px;
+  }
+
+  .signals-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  @media (min-width: 640px) {
+    .signals-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .signal-card {
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    padding: 12px 14px;
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .signal-title {
+    font-size: 0.72rem;
+    font-weight: var(--weight-heavy);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .signal-sub {
+    font-size: 0.75rem;
+    color: var(--ink-mute);
+    line-height: 1.3;
+  }
+
+  .overview-tools-block {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  .overview-tools-label {
+    display: block;
+    font-size: 0.68rem;
+    font-weight: var(--weight-heavy);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-mute);
+    margin-bottom: 12px;
+  }
+
+  .overview-tools-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .overview-tools-row .doc-tag {
+    background: var(--surface-subtle);
+    font-size: 0.72rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-color: var(--ink-soft);
+  }
+
+  /* Button Components */
+  .btn-doc {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.8rem;
+    font-weight: var(--weight-heavy);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 10px 18px;
+    border: 1px solid var(--ink);
+    background: var(--ink);
+    color: var(--bg);
+    border-radius: 2px;
+  }
+
+  .btn-doc:hover {
+    background: transparent;
+    color: var(--ink);
+    opacity: 1;
+  }
+
+  .btn-doc.sec {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--ink-soft);
+  }
+
+  .btn-doc.sec:hover {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+
+  /* FEATURED CARDS */
+  .minimal-featured-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .minimal-card {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.2s ease;
+  }
+
+  @media (min-width: 768px) {
+    .minimal-card {
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 36px;
+      align-items: center;
+    }
+  }
+
+  .minimal-card:hover {
+    border-top-color: var(--ink);
+  }
+
+  .minimal-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .minimal-card-title {
+    font-size: 1.35rem;
+    font-weight: var(--weight-heavy);
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .minimal-card:hover .minimal-card-title {
+    text-decoration: underline;
+  }
+
+  .minimal-card-role {
+    font-size: 0.68rem;
+    font-weight: var(--weight-heavy);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+
+  .minimal-card-summary {
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+    line-height: 1.6;
+    margin-bottom: 18px;
+  }
+
+  .minimal-card-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .metric-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.72rem;
+    background: #000000;
+    color: #ffffff;
+    padding: 4px 10px;
+    border-radius: 3px;
+    font-weight: var(--weight-heavy);
+    letter-spacing: 0.02em;
+  }
+
+  .metric-badge-label {
+    opacity: 0.85;
+    font-weight: var(--weight-reg);
+  }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .doc-tag {
+    font-size: 0.68rem;
+    font-weight: var(--weight-heavy);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink-soft);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    padding: 3px 10px;
+    border-radius: 2px;
+  }
+
+  .minimal-card-media {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    background: var(--surface-subtle);
+  }
+
+  .minimal-card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+
+  .minimal-card:hover .minimal-card-media img {
+    transform: scale(1.04);
+  }
+
+  /* ARCHITECTURAL & SPATIAL PRACTICE SECTION (02) */
+  .arch-compact-card {
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 20px 24px;
+  }
+
+  .arch-compact-top {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  @media (min-width: 640px) {
+    .arch-compact-top {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 32px;
+    }
+  }
+
+  .arch-context-copy {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    line-height: 1.55;
+    max-width: 540px;
+  }
+
+  .arch-tools-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .arch-tools-row .doc-tag {
+    background: var(--bg);
+    font-size: 0.72rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-color: var(--ink-soft);
+  }
+
+  .tool-icon {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    display: inline-block;
+    color: var(--ink);
+  }
+
+  .profile-tool-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 6px;
+  }
+
+  .profile-tool-list .doc-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.72rem;
+    padding: 6px 12px;
+    border-color: var(--ink-soft);
+  }
+
+  .arch-stats {
+    display: flex;
+    gap: 24px;
+    flex-shrink: 0;
+  }
+
+  .arch-stat-item {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .arch-stat-num {
+    font-size: 1.35rem;
+    font-weight: var(--weight-heavy);
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    line-height: 1.1;
+  }
+
+  .arch-stat-label {
+    font-size: 0.68rem;
+    font-weight: var(--weight-heavy);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-mute);
+    margin-top: 2px;
+  }
+
+  .arch-gallery-strip {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+
+  .arch-strip-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .arch-strip-label {
+    font-size: 0.68rem;
+    font-weight: var(--weight-heavy);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-mute);
+  }
+
+  .arch-strip-hint {
+    font-size: 0.68rem;
+    color: var(--ink-mute);
+  }
+
+  .arch-marquee-viewport {
+    overflow: hidden;
+    width: 100%;
+    position: relative;
+    display: flex; /* Keep both groups side-by-side */
+  }
+
+  .arch-marquee-track {
+    display: flex;
+    width: max-content;
+  }
+
+  .arch-marquee-group {
+    display: flex;
+    gap: 12px;
+    padding-right: 12px;
+    flex-shrink: 0;
+    will-change: transform;
+    animation: arch-marquee-loop 28s linear infinite;
+  }
+
+  .arch-marquee-viewport:hover .arch-marquee-group,
+  .arch-marquee-viewport:focus-within .arch-marquee-group {
+    animation-play-state: paused;
+  }
+
+  @keyframes arch-marquee-loop {
+    0% {
+      transform: translate3d(0, 0, 0);
+    }
+    100% {
+      transform: translate3d(-100%, 0, 0);
+    }
+  }
+
+  .arch-thumb-btn {
+    flex: 0 0 180px;
+    aspect-ratio: 4 / 3;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    background: var(--bg);
+    padding: 0;
+    cursor: pointer;
+    transition: border-color 0.18s ease, transform 0.18s ease;
+  }
+
+  .arch-thumb-btn:hover {
+    border-color: var(--ink);
+    transform: scale(1.02);
+  }
+
+  .arch-thumb-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .arch-footnote {
+    margin-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 0.76rem;
+    color: var(--ink-mute);
+  }
+
+  .arch-footnote a {
+    font-weight: var(--weight-heavy);
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* Lightbox Modal for Enlarged Architectural Images */
+  .arch-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 15, 14, 0.86);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  .arch-lightbox.is-open {
+    display: flex;
+  }
+
+  .arch-lightbox-dialog {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    max-width: 780px;
+    width: 100%;
+    overflow: hidden;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+  }
+
+  .arch-lightbox-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    gap: 12px;
+  }
+
+  .arch-lightbox-heading {
+    font-size: 0.85rem;
+    font-weight: var(--weight-heavy);
+    color: var(--ink);
+  }
+
+  .arch-lightbox-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .arch-lb-btn {
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    font-family: var(--font-family);
+    font-size: 0.7rem;
+    font-weight: var(--weight-heavy);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 6px 10px;
+    border-radius: 2px;
+    cursor: pointer;
+  }
+
+  .arch-lb-btn:hover {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  .arch-lightbox-stage {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    background: var(--surface-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .arch-lightbox-stage img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .arch-lightbox-caption {
+    padding: 12px 16px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+  }
+
+  /* Profile Layout */
+  .about-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  @media (min-width: 768px) {
+    .about-layout {
+      grid-template-columns: 1.8fr 1fr;
+      gap: 64px;
+    }
+  }
+
+  .about-bio p {
+    margin-bottom: 24px;
+  }
+
+  .about-meta-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    border-left: 2px solid var(--ink);
+    padding-left: 24px;
+  }
+
+  .meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  /* Footer layout */
+  footer.doc-footer {
+    border-top: 1px solid var(--border);
+    padding-top: 32px;
+    margin-top: 96px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  footer.doc-footer .stamp {
+    font-size: 0.75rem;
+    font-weight: var(--weight-heavy);
+    color: var(--ink-mute);
+  }
+
+  footer.doc-footer .links {
+    display: flex;
+    gap: 16px;
+  }
+
+  footer.doc-footer .links a {
+    font-size: 0.75rem;
+    font-weight: var(--weight-heavy);
+    color: var(--ink-soft);
+  }
+
+  .section-block {
+    padding-top: 48px;
+    margin-bottom: 32px;
+  }
+
+  .project-inquiry-dialog {
+    max-width: 500px;
+  }
+
+  .project-inquiry-body {
+    padding: 28px 24px;
+  }
+
+  .project-inquiry-eyebrow {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: var(--weight-heavy);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-mute);
+    margin-bottom: 10px;
+  }
+
+  .project-inquiry-title {
+    font-size: 1.35rem;
+    font-weight: var(--weight-heavy);
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+
+  .project-inquiry-copy {
+    font-size: 0.94rem;
+    color: var(--ink-soft);
+    line-height: 1.6;
+    margin-bottom: 24px;
+  }
+
+  .project-inquiry-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+</style>
+</head>
+<body>
+
+<div class="doc-container">
+  
+  <!-- LETTERHEAD HEADER -->
+  <header class="letterhead">
+    <div class="identity">
+      <a class="name" href="index.html">Sai Andem</a>
+      <span class="meta-label" style="font-size: 0.65rem;">Product Designer</span>
+    </div>
+    <nav>
+      <a href="https://www.dropbox.com/scl/fi/vnh6ht4pba1sj4qq8kqdt/SAI-SRIVATHSAV-ANDEM-Product-Designer.pdf?rlkey=dythpkh9mq58cmncmorz0kkv4&st=p62sbfy4&dl=0" target="_blank" style="padding-top: 20px;" rel="noreferrer">RESUME</a>
+    </nav>
+  </header>
+
+  <main>
+    
+    <!-- KINETIC FACADE HERO SECTION -->
+    <section class="hero-section">
+      <div class="portrait-wrapper">
+        <canvas id="arch-canvas" style="width: 100%; height: 100%; display: block; background: #faf9f6;"></canvas>
+      </div>
+    </section>
+
+    <!-- 00 / OVERVIEW & CAREER SIGNALS SECTION -->
+    <section id="overview" class="overview-section">
+      <h2 class="section-title">PROFESSIONAL OVERVIEW</h2>
+      
+      <p class="overview-lead">
+        Senior Digital Product Designer &amp; UX Researcher crafting scalable software, complex operational systems, and AI-driven user experiences.
+      </p>
+
+      <p class="overview-body">
+        I specialize in end-to-end <strong>UX &amp; Digital Product Design</strong>, translating complex enterprise workflows into intuitive, human-centered interfaces. My approach is grounded in rigorous <strong>UX Research &amp; Socio-Cultural Studies</strong> across diverse user environments, ensuring product decisions are backed by qualitative field insights, behavioral data, and usability testing. Certified in <strong>PMP® and Agile Scrum</strong>, I bridge design vision with cross-functional execution leveraging advanced <strong>Figma design systems</strong>, multi-agent AI workflows, and rapid physical/digital prototyping setup (3D printing &amp; custom electronics). My prior background leading built-environment projects in architecture provides a unique structural lens for solving complex operational systems at scale.
+      </p>
+
+      <div class="signals-grid">
+        <div class="signal-card">
+          <span class="signal-title">Digital Product UX</span>
+          <span class="signal-sub">Enterprise &amp; Systems</span>
+        </div>
+        <div class="signal-card">
+          <span class="signal-title">UX Research</span>
+          <span class="signal-sub">Field &amp; Behavioral Studies</span>
+        </div>
+        <div class="signal-card">
+          <span class="signal-title">PMP &amp; Agile Scrum</span>
+          <span class="signal-sub">Certified Leadership</span>
+        </div>
+        <div class="signal-card">
+          <span class="signal-title">Built Systems</span>
+          <span class="signal-sub">8 Arch. Projects Led</span>
+        </div>
+      </div>
+
+      <div class="overview-tools-block" aria-label="Core Product Design & Research Tooling">
+        <span class="overview-tools-label">Core Product Design, Research &amp; AI Stack</span>
+        <div class="overview-tools-row">
+          <span class="doc-tag">
+            <svg class="tool-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5.5 2h2.5v4H5.5a2 2 0 1 1 0-4zm2.5 0h2.5a2 2 0 1 1 0 4H8V2zm0 4h2.5a2 2 0 1 1 0 4H8V6zm-2.5 0H8v4H5.5a2 2 0 1 1 0-4zm0 4H8v2a2 2 0 1 1-2.5-2z"/></svg>
+            Figma
+          </span>
+          <span class="doc-tag">
+            <svg class="tool-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="2"/><path d="M5.5 9.5c1.5-3 3.5-3 5 0"/></svg>
+            FigJam
+          </span>
+          <span class="doc-tag">
+            <svg class="tool-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="2"/><path d="M4.5 5.5l3 5m0-5l-3 5m5.5-3.2v3.2m0-2.5a1.5 1.5 0 1 0 0 2.5"/></svg>
+            Adobe XD
+          </span>
+          <span class="doc-tag">
+            <svg class="tool-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="2"/><path d="M5 10.5v-5h1.8a1.4 1.4 0 0 1 0 2.8H5m5.8-.5c-.9 0-1.4.4-1.4.9 0 1.1 2.2.6 2.2 1.7 0 .6-.6 1-1.6 1"/></svg>
+            Photoshop
+          </span>
+          <span class="doc-tag">
+            <svg class="tool-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="2"/><path d="M4.8 10.5l2-5 2 5M5.3 9h3m2.7-1.5v3"/><circle cx="11" cy="5.7" r="0.7" fill="currentColor" stroke="none"/></svg>
+            Illustrator
+          </span>
+          <span class="doc-tag">
+            <svg class="tool-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M2 12V4l3.5 4.5L9 4v8M11.5 8h2.5"/></svg>
+            Maze
+          </span>
+          <span class="doc-tag">
+            <svg class="tool-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M4 5.5l2.3 6 1.7-4.5 1.7 4.5 2.3-6"/></svg>
+            WordPress
+          </span>
+          <span class="doc-tag">
+            <svg class="tool-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M2.5 5l2.2 6L7 6.5 9.3 11l2.2-6M12.2 5l1.3 3.5"/></svg>
+            Webflow
+          </span>
+          <span class="doc-tag">
+            <svg class="tool-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M8 2l5.5 5.5-2.2 2.2L8 6.4 4.7 9.7 2.5 7.5 8 2zM8 9.2l2.4 2.4L8 14l-2.4-2.4L8 9.2z"/></svg>
+            Jira
+          </span>
+          <span class="doc-tag">
+            <svg class="tool-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="1.5"/><path d="M5.5 11V5l5 6V5"/></svg>
+            Notion
+          </span>
+          <span class="doc-tag">
+            <svg class="tool-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M8 2l1.4 4.2L13.5 8l-4.1 1.8L8 14l-1.4-4.2L2.5 8l4.1-1.8L8 2z"/></svg>
+            Claude / Cursor
+          </span>
+          <span class="doc-tag">
+            <svg class="tool-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M2.5 11.5L6 4l4 7.5 3.5-5"/><circle cx="13.5" cy="4.5" r="1" fill="currentColor" stroke="none"/></svg>
+            Midjourney
+          </span>
+          <span class="doc-tag">
+            <svg class="tool-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M2.5 4.5L6 11.5l3.5-7"/><circle cx="12.2" cy="8" r="2.3"/></svg>
+            v0 / Lovable
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 / SELECTED PROJECTS SECTION -->
+    <section id="work" class="section-block">
+      <h2 class="section-title">SELECTED DIGITAL PROJECTS (2019 — 2026)</h2>
+      
+      <!-- MINIMAL FEATURED CARDS -->
+      <div class="minimal-featured-stack">
+
+       <!-- FEATURED 00: AIRBNB -->
+       <div role="button" tabindex="0" id="airbnb-project-card" class="minimal-card" aria-haspopup="dialog" aria-controls="airbnb-modal" aria-label="View Airbnb project details">
+        <div>
+          <div class="minimal-card-header">
+            <h3 class="minimal-card-title">Airbnb <span style="font-size: 0.9rem; font-weight: normal; color: var(--ink-mute);">/ Product Strategy</span></h3>
+          </div>
+          <p class="minimal-card-summary">
+            Led end-to-end UX design for mobile and web property search, translating user research into intuitive search experiences 
+            through data-driven iteration, accessible design systems, AI-powered prototyping, and conversion-focused optimization.
+          </p>
+          <div class="minimal-card-metrics">
+            <span class="metric-badge">15 <span class="metric-badge-label">User Interviews</span></span>
+            <span class="metric-badge">88% <span class="metric-badge-label">Task Completion</span></span>
+            <span class="metric-badge">+6% <span class="metric-badge-label">Booking conv.</span></span>
+          </div>
+        </div>
+        <div class="minimal-card-media">
+          <img src="img/airbnb2(1).png" alt="Airbnb AI Discovery" onerror="this.src='https://placehold.co/600x375/faf9f6/000000?text=Airbnb+AI+Discovery'" />
+        </div>
+      </div>
+
+        <!-- FEATURED 01: PARK MY RIDE -->
+        <a href="PMR_Casestudy.html" rel="noreferrer" class="minimal-card">
+          <div>
+            <div class="minimal-card-header">
+              <h3 class="minimal-card-title">Park My Ride <span style="font-size: 0.9rem; font-weight: normal; color: var(--ink-mute);">/ Real-Time Valet OS</span></h3>
+            </div>
+            <p class="minimal-card-summary">
+              A 3-sided valet parking platform easing customer stress, streamlining organizer operations, and simplifying check-ins for attendants. Led end-to-end UX design from research to real-time tools.
+            </p>
+            <div class="minimal-card-metrics">
+              <span class="metric-badge">−60% <span class="metric-badge-label">Panic Reports</span></span>
+              <span class="metric-badge">−42% <span class="metric-badge-label">Ticket Resolution</span></span>
+              <span class="metric-badge">+28% <span class="metric-badge-label">Operator NPS</span></span>
+            </div>
+            <!-- <div class="project-tags">
+              <span class="doc-tag">Operations Systems</span>
+              <span class="doc-tag">Mobile UX</span>
+              <span class="doc-tag">Real-Time Infrastructure</span>
+            </div> -->
+          </div>
+          <div class="minimal-card-media">
+            <img src="img/pmr_new.png" alt="Park My Ride OS" onerror="this.src='https://placehold.co/600x375/faf9f6/000000?text=Park+My+Ride+OS'" />
+          </div>
+        </a>
+
+        <!-- FEATURED 02: RIDECAR -->
+        <a href="Ridecar_Casestudy.html"  rel="noreferrer" class="minimal-card">
+          <div>
+            <div class="minimal-card-header">
+              <h3 class="minimal-card-title">RideCar <span style="font-size: 0.9rem; font-weight: normal; color: var(--ink-mute);">/ Mobility Platform</span></h3>
+            </div>
+            <p class="minimal-card-summary">
+              Redesigned and migrated from WordPress to Webflow with a comprehensive focus on accessibility, high-level device performance, and visual clarity.
+            </p>
+            <div class="minimal-card-metrics">
+              <span class="metric-badge">+85% <span class="metric-badge-label">Avg. Session Duration</span></span>
+              <span class="metric-badge">+18% <span class="metric-badge-label">Booking Conversions</span></span>
+            </div>
+            <!-- <div class="project-tags">
+              <span class="doc-tag">Operational UX</span>
+              <span class="doc-tag">Service Ecosystem</span>
+            </div> -->
+          </div>
+          <div class="minimal-card-media">
+            <img src="img/ridecar/ridemock0.png" alt="RideCar Platform" onerror="this.src='https://placehold.co/600x375/faf9f6/000000?text=RideCar+Platform'" />
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- 02 / ARCHITECTURAL & SPATIAL PRACTICE SECTION -->
+    <section id="architecture" class="section-block">
+      <h2 class="section-title">ARCHITECTURAL &amp; SPATIAL PRACTICE (8 BUILT PROJECTS)</h2>
+
+      <div class="arch-compact-card">
+        <div class="arch-compact-top">
+          <div>
+            <p class="arch-context-copy">
+              Prior to digital product design, I led <strong>8 architectural and interior projects</strong> from client discovery and BIM/CAD documentation through contractor execution—building a foundation in systems thinking, spatial wayfinding, and complex stakeholder delivery.
+            </p>
+            <div class="arch-tools-row" aria-label="Architectural Software & Tooling">
+              <span class="doc-tag">
+                <svg class="tool-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 14V2h5.2a3.3 3.3 0 0 1 0 6.6H3m4.5 0L13 14"/></svg>
+                Revit (BIM)
+              </span>
+              <span class="doc-tag">
+                <svg class="tool-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><polygon points="8,1.5 14,5 14,11 8,14.5 2,11 2,5"/><path d="M2 5l6 3.5L14 5M8 8.5v6"/></svg>
+                Rhino 3D
+              </span>
+              <span class="doc-tag">
+                <svg class="tool-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="3" cy="4" r="1.6" fill="currentColor"/><circle cx="3" cy="12" r="1.6" fill="currentColor"/><circle cx="13" cy="8" r="1.6" fill="currentColor"/><path d="M4.5 4C8 4 8 8 11.5 8M4.5 12C8 12 8 8 11.5 8"/></svg>
+                Grasshopper
+              </span>
+              <span class="doc-tag">
+                <svg class="tool-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 14L8 2l5 12M5 9.5h6"/></svg>
+                AutoCAD
+              </span>
+              <span class="doc-tag">
+                <svg class="tool-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M8 2L14 5.5v5L8 14l-6-3.5v-5L8 2z"/><path d="M5 7l3-1.8L11 7v3.5L8 12.2 5 10.5V7z"/></svg>
+                SketchUp
+              </span>
+              <span class="doc-tag">
+                <svg class="tool-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M4.5 5.5C6.5 9 9.5 11 12.5 10M6 3.2C8.5 6 11 8.5 13 6.5"/></svg>
+                V-Ray / Enscape
+              </span>
+              <span class="doc-tag">
+                <svg class="tool-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="2"/><path d="M5 11l3-6 3 6M6 9h4"/></svg>
+                Adobe CC
+              </span>
+            </div>
+          </div>
+          <div class="arch-stats">
+            <div class="arch-stat-item">
+              <span class="arch-stat-num">08</span>
+              <span class="arch-stat-label">Built Projects</span>
+            </div>
+            <div class="arch-stat-item">
+              <span class="arch-stat-num">E2E</span>
+              <span class="arch-stat-label">Concept to Site</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="arch-gallery-strip">
+          <div class="arch-strip-header">
+            <span class="arch-strip-label">Selected Built Works</span>
+            <span class="arch-strip-hint">Click any image to enlarge</span>
+          </div>
+
+          <div class="arch-marquee-viewport">
+            <div class="arch-marquee-track" id="arch-scroller">
+              <div class="arch-marquee-group" id="arch-marquee-primary">
+                <button type="button" class="arch-thumb-btn" data-arch-index="0" aria-label="Enlarge Commercial Workspace Fit-Out">
+                  <img src="img/arch/arch1.jpg" alt="Commercial Workspace Fit-Out" onerror="this.src='https://placehold.co/800x500/f3f1ec/141413?text=01+%E2%80%94+Commercial+Workspace'" />
+                </button>
+                <button type="button" class="arch-thumb-btn" data-arch-index="1" aria-label="Enlarge Multi-Family Residential Complex">
+                  <img src="img/arch/arch2.png" alt="Multi-Family Residential Complex" onerror="this.src='https://placehold.co/800x500/f3f1ec/141413?text=02+%E2%80%94+Multi-Family+Residential'" />
+                </button>
+                <button type="button" class="arch-thumb-btn" data-arch-index="2" aria-label="Enlarge Boutique Retail & Hospitality Flagship">
+                  <img src="img/arch/arch3.png" alt="Boutique Retail & Hospitality Flagship" onerror="this.src='https://placehold.co/800x500/f3f1ec/141413?text=03+%E2%80%94+Boutique+Retail'" />
+                </button>
+                <button type="button" class="arch-thumb-btn" data-arch-index="3" aria-label="Enlarge Private Courtyard Residence">
+                  <img src="img/arch/arch4.jpg" alt="Private Courtyard Residence" onerror="this.src='https://placehold.co/800x500/f3f1ec/141413?text=04+%E2%80%94+Courtyard+Residence'" />
+                </button>
+                <button type="button" class="arch-thumb-btn" data-arch-index="4" aria-label="Enlarge Healthcare & Outpatient Clinic">
+                  <img src="img/arch/arch5.png" alt="Healthcare & Outpatient Clinic" onerror="this.src='https://placehold.co/800x500/f3f1ec/141413?text=05+%E2%80%94+Healthcare+Clinic'" />
+                </button>
+                <button type="button" class="arch-thumb-btn" data-arch-index="5" aria-label="Enlarge Adaptive Reuse Creative Studio">
+                  <img src="img/arch/arch6.jpeg" alt="Adaptive Reuse Creative Studio" onerror="this.src='https://placehold.co/800x500/f3f1ec/141413?text=06+%E2%80%94+Adaptive+Reuse+Studio'" />
+                </button>
+              </div>
+              <div class="arch-marquee-group" aria-hidden="true">
+                <button type="button" class="arch-thumb-btn" data-arch-index="0" tabindex="-1">
+                  <img src="img/arch/arch1.jpg" alt="" onerror="this.src='https://placehold.co/800x500/f3f1ec/141413?text=01+%E2%80%94+Commercial+Workspace'" />
+                </button>
+                <button type="button" class="arch-thumb-btn" data-arch-index="1" tabindex="-1">
+                  <img src="img/arch/arch2.png" alt="" onerror="this.src='https://placehold.co/800x500/f3f1ec/141413?text=02+%E2%80%94+Multi-Family+Residential'" />
+                </button>
+                <button type="button" class="arch-thumb-btn" data-arch-index="2" tabindex="-1">
+                  <img src="img/arch/arch3.png" alt="" onerror="this.src='https://placehold.co/800x500/f3f1ec/141413?text=03+%E2%80%94+Boutique+Retail'" />
+                </button>
+                <button type="button" class="arch-thumb-btn" data-arch-index="3" tabindex="-1">
+                  <img src="img/arch/arch4.jpg" alt="" onerror="this.src='https://placehold.co/800x500/f3f1ec/141413?text=04+%E2%80%94+Courtyard+Residence'" />
+                </button>
+                <button type="button" class="arch-thumb-btn" data-arch-index="4" tabindex="-1">
+                  <img src="img/arch/arch5.png" alt="" onerror="this.src='https://placehold.co/800x500/f3f1ec/141413?text=05+%E2%80%94+Healthcare+Clinic'" />
+                </button>
+                <button type="button" class="arch-thumb-btn" data-arch-index="5" tabindex="-1">
+                  <img src="img/arch/arch6.jpeg" alt="" onerror="this.src='https://placehold.co/800x500/f3f1ec/141413?text=06+%E2%80%94+Adaptive+Reuse+Studio'" />
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="arch-footnote">
+            <span>Transferred skills: Design Systems · Human Factors · Cross-Disciplinary Delivery</span>
+            <a href="mailto:saiandem09@gmail.com?subject=Architectural%20Portfolio%20Request">Request Architectural Portfolio →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / PROFILE SECTION -->
+    <section id="about" class="section-block">
+      <h2 class="section-title">PROFILE &amp; BACKGROUND</h2>
+      
+      <div class="about-layout">
+        <div class="about-bio">
+          <p class="heavy-title" style="font-size: 1.8rem; margin-bottom: 20px;">Product Designer with a Foundation in Architectural Design.</p>
+          <p class="body-text" style="margin-bottom: 16px;">
+            Product designer focused on building clear, scalable digital experiences for complex systems.
+
+My approach combines systems thinking, structural clarity, and user empathy, informed by a background in architecture and experience leading the design and delivery of 8 built projects. I bring that perspective to digital products, translating complex workflows and operational challenges into intuitive, efficient experiences.
+
+Focused on enterprise products, operational workflows, mobile UX, and highly optimized Figma workflows. Currently pursuing full-time product design opportunities in the United States.
+          </p>
+          <p class="body-text">
+            Focusing primarily on enterprise environments, operations, mobile UX, and highly optimized Figma workflows. Currently pursuing full-time roles within the United States.
+          </p>
+          <div class="hero-actions" style="margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap;">
+            <a class="btn-doc" href="https://www.dropbox.com/scl/fi/vnh6ht4pba1sj4qq8kqdt/SAI-SRIVATHSAV-ANDEM-Product-Designer.pdf?rlkey=dythpkh9mq58cmncmorz0kkv4&st=fte7wb6v&dl=0" target="_blank" rel="noreferrer">Download Full Resume</a>
+            <a class="btn-doc sec" href="mailto:andems1994@gmail.com">Get in touch</a>
+          </div>
+        </div>
+        
+        <div class="about-meta-list">
+          <div class="meta-item">
+            <span class="meta-label">Product Tooling</span>
+            <div class="profile-tool-list">
+              <span class="doc-tag">
+                <svg class="tool-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5.5 2h2.5v4H5.5a2 2 0 1 1 0-4zm2.5 0h2.5a2 2 0 1 1 0 4H8V2zm0 4h2.5a2 2 0 1 1 0 4H8V6zm-2.5 0H8v4H5.5a2 2 0 1 1 0-4zm0 4H8v2a2 2 0 1 1-2.5-2z"/></svg>
+                Figma
+              </span>
+              <span class="doc-tag">
+                <svg class="tool-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="2"/><path d="M5.5 9.5c1.5-3 3.5-3 5 0"/></svg>
+                FigJam
+              </span>
+              <span class="doc-tag">
+                <svg class="tool-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M2 12V4l3.5 4.5L9 4v8M11.5 8h2.5"/></svg>
+                Maze
+              </span>
+              <span class="doc-tag">
+                <svg class="tool-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M8 2l5.5 5.5-2.2 2.2L8 6.4 4.7 9.7 2.5 7.5 8 2zM8 9.2l2.4 2.4L8 14l-2.4-2.4L8 9.2z"/></svg>
+                Jira
+              </span>
+              <span class="doc-tag">
+                <svg class="tool-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5M10.5 4.5L14 8l-3.5 3.5M9 3.5l-2 9"/></svg>
+                HTML / CSS
+              </span>
+            </div>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Spatial &amp; CAD Stack</span>
+            <div class="profile-tool-list">
+              <span class="doc-tag">
+                <svg class="tool-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 14V2h5.2a3.3 3.3 0 0 1 0 6.6H3m4.5 0L13 14"/></svg>
+                Revit
+              </span>
+              <span class="doc-tag">
+                <svg class="tool-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><polygon points="8,1.5 14,5 14,11 8,14.5 2,11 2,5"/><path d="M2 5l6 3.5L14 5M8 8.5v6"/></svg>
+                Rhino 3D
+              </span>
+              <span class="doc-tag">
+                <svg class="tool-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="3" cy="4" r="1.6" fill="currentColor"/><circle cx="3" cy="12" r="1.6" fill="currentColor"/><circle cx="13" cy="8" r="1.6" fill="currentColor"/><path d="M4.5 4C8 4 8 8 11.5 8M4.5 12C8 12 8 8 11.5 8"/></svg>
+                Grasshopper
+              </span>
+              <span class="doc-tag">
+                <svg class="tool-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 14L8 2l5 12M5 9.5h6"/></svg>
+                AutoCAD
+              </span>
+              <span class="doc-tag">
+                <svg class="tool-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M8 2L14 5.5v5L8 14l-6-3.5v-5L8 2z"/><path d="M5 7l3-1.8L11 7v3.5L8 12.2 5 10.5V7z"/></svg>
+                SketchUp
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="doc-footer">
+    <span class="stamp">© 2026 SAI ANDEM — PORTFOLIO</span>
+    <div class="links">
+      <a href="https://www.linkedin.com/in/saia1/" target="_blank" rel="noreferrer">LINKEDIN</a>
+      <a href="mailto:andems1994@gmail.com">GMAIL</a>
+    </div>
+  </footer>
+
+</div>
+
+<!-- Architectural Lightbox Modal -->
+<div class="arch-lightbox" id="arch-lightbox" role="dialog" aria-modal="true" aria-labelledby="arch-lb-title">
+  <div class="arch-lightbox-dialog">
+    <div class="arch-lightbox-bar">
+      <span class="arch-lightbox-heading" id="arch-lb-title">01 — Commercial Workspace Fit-Out</span>
+      <div class="arch-lightbox-controls">
+        <button type="button" class="arch-lb-btn" id="arch-lb-prev" aria-label="Previous project">← Prev</button>
+        <button type="button" class="arch-lb-btn" id="arch-lb-next" aria-label="Next project">Next →</button>
+        <button type="button" class="arch-lb-btn" id="arch-lb-close" aria-label="Close modal">Close ✕</button>
+      </div>
+    </div>
+    <div class="arch-lightbox-stage">
+      <img id="arch-lb-img" src="" alt="" />
+    </div>
+    <div class="arch-lightbox-caption">
+      <span id="arch-lb-scope">Workplace Strategy &amp; Spatial Ergonomics</span>
+      <span id="arch-lb-role" class="meta-label">Lead Architect</span>
+    </div>
+  </div>
+</div>
+<!-- Airbnb Case Study Inquiry Modal -->
+<div class="arch-lightbox" id="airbnb-modal" role="dialog" aria-modal="true" aria-labelledby="airbnb-modal-title">
+  <div class="arch-lightbox-dialog project-inquiry-dialog">
+    <div class="arch-lightbox-bar">
+      <span class="arch-lightbox-heading">AIRBNB — PROJECT WALKTHROUGH</span>
+      <div class="arch-lightbox-controls">
+        <button type="button" class="arch-lb-btn" id="airbnb-modal-close" aria-label="Close modal">Close ✕</button>
+      </div>
+    </div>
+    <div class="project-inquiry-body">
+      <span class="project-inquiry-eyebrow">Detailed Case Study Upon Request</span>
+      <h3 class="project-inquiry-title" id="airbnb-modal-title">Want to see the Airbnb project in detail?</h3>
+      <p class="project-inquiry-copy">
+        Reach out to walk through the product strategy, UX research, and design artifacts in detail.
+      </p>
+      <div class="project-inquiry-actions">
+        <a class="btn-doc" href="mailto:andems1994@gmail.com?subject=Airbnb%20Case%20Study%20Walkthrough%20Request">Reach Out via Email</a>
+        <button type="button" class="btn-doc sec" id="airbnb-copy-email">Copy Email</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Airbnb Project Modal Controller
+document.addEventListener('DOMContentLoaded', () => {
+    const airbnbCard = document.getElementById('airbnb-project-card');
+    const airbnbModal = document.getElementById('airbnb-modal');
+    const airbnbClose = document.getElementById('airbnb-modal-close');
+    const copyEmailBtn = document.getElementById('airbnb-copy-email');
+
+    if (!airbnbCard || !airbnbModal) return;
+
+    function openAirbnbModal() {
+      airbnbModal.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeAirbnbModal() {
+      airbnbModal.classList.remove('is-open');
+      document.body.style.overflow = '';
+    }
+
+    airbnbCard.addEventListener('click', openAirbnbModal);
+    airbnbCard.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openAirbnbModal();
+      }
+    });
+
+    airbnbClose.addEventListener('click', closeAirbnbModal);
+
+    airbnbModal.addEventListener('click', (e) => {
+      if (e.target === airbnbModal) closeAirbnbModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && airbnbModal.classList.contains('is-open')) {
+        closeAirbnbModal();
+      }
+    });
+
+    if (copyEmailBtn) {
+      copyEmailBtn.addEventListener('click', async () => {
+        const email = 'andems1994@gmail.com';
+        try {
+          await navigator.clipboard.writeText(email);
+          copyEmailBtn.textContent = 'Copied!';
+          setTimeout(() => {
+            copyEmailBtn.textContent = 'Copy Email';
+          }, 2000);
+        } catch {
+          copyEmailBtn.textContent = email;
+        }
+      });
+    }
+  });
+
+  // Architectural Gallery Lightbox Controller
+  document.addEventListener('DOMContentLoaded', () => {
+    const archProjects = [
+      {
+        idx: '01',
+        title: 'Commercial Workspace Fit-Out',
+        scope: 'Workplace Strategy & Spatial Ergonomics',
+        role: 'Lead Architect',
+        src: 'img/arch/arch1.jpg',
+        fallback: 'https://placehold.co/1200x750/f3f1ec/141413?text=01+%E2%80%94+Commercial+Workspace+Fit-Out'
+      },
+      {
+        idx: '02',
+        title: 'Multi-Family Residential Complex',
+        scope: 'Master Planning, Circulation & Facade Systems',
+        role: 'Project Lead',
+        src: 'img/arch/arch2.png',
+        fallback: 'https://placehold.co/1200x750/f3f1ec/141413?text=02+%E2%80%94+Multi-Family+Residential+Complex'
+      },
+      {
+        idx: '03',
+        title: 'Boutique Retail & Hospitality Flagship',
+        scope: 'Customer Journey, Lighting & Millwork Detailing',
+        role: 'Lead Interior Architect',
+        src: 'img/arch/arch3.png',
+        fallback: 'https://placehold.co/1200x750/f3f1ec/141413?text=03+%E2%80%94+Boutique+Retail+%26+Hospitality+Flagship'
+      },
+      {
+        idx: '04',
+        title: 'Private Courtyard Residence',
+        scope: 'Ground-Up Architecture & Passive Climate Design',
+        role: 'Lead Architect',
+        src: 'img/arch/arch4.jpg',
+        fallback: 'https://placehold.co/1200x750/f3f1ec/141413?text=04+%E2%80%94+Private+Courtyard+Residence'
+      },
+      {
+        idx: '05',
+        title: 'Healthcare & Outpatient Clinic',
+        scope: 'Operational Flow, Accessibility & Wayfinding',
+        role: 'Project Architect',
+        src: 'img/arch/arch5.png',
+        fallback: 'https://placehold.co/1200x750/f3f1ec/141413?text=05+%E2%80%94+Healthcare+%26+Outpatient+Clinic'
+      },
+      {
+        idx: '06',
+        title: 'Adaptive Reuse Creative Studio',
+        scope: 'Structural Retrofitting & Modular Zoning',
+        role: 'Lead Designer',
+        src: 'img/arch/arch6.jpeg',
+        fallback: 'https://placehold.co/1200x750/f3f1ec/141413?text=06+%E2%80%94+Adaptive+Reuse+Creative+Studio'
+      }
+    ];
+
+    const lightbox = document.getElementById('arch-lightbox');
+    const lbImg = document.getElementById('arch-lb-img');
+    const lbTitle = document.getElementById('arch-lb-title');
+    const lbScope = document.getElementById('arch-lb-scope');
+    const lbRole = document.getElementById('arch-lb-role');
+    const prevBtn = document.getElementById('arch-lb-prev');
+    const nextBtn = document.getElementById('arch-lb-next');
+    const closeBtn = document.getElementById('arch-lb-close');
+    let currentIdx = 0;
+
+    function renderLightbox(index) {
+      currentIdx = (index + archProjects.length) % archProjects.length;
+      const item = archProjects[currentIdx];
+      lbTitle.textContent = `${item.idx} — ${item.title}`;
+      lbScope.textContent = item.scope;
+      lbRole.textContent = item.role;
+      lbImg.onerror = () => {
+        lbImg.onerror = null;
+        lbImg.src = item.fallback;
+      };
+      lbImg.src = item.src;
+      lbImg.alt = item.title;
+    }
+
+    function openLightbox(index) {
+      renderLightbox(index);
+      lightbox.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('is-open');
+      document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('.arch-thumb-btn').forEach((card) => {
+      card.addEventListener('click', () => {
+        const idx = parseInt(card.getAttribute('data-arch-index'), 10) || 0;
+        openLightbox(idx);
+      });
+    });
+
+    prevBtn.addEventListener('click', () => renderLightbox(currentIdx - 1));
+    nextBtn.addEventListener('click', () => renderLightbox(currentIdx + 1));
+    closeBtn.addEventListener('click', closeLightbox);
+
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('is-open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') renderLightbox(currentIdx - 1);
+      if (e.key === 'ArrowRight') renderLightbox(currentIdx + 1);
+    });
+  });
+
+  // Computational Architectural Canvas Engine Scope (Kinetic Facade)
+  document.addEventListener('DOMContentLoaded', () => {
+    const canvas = document.getElementById('arch-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+
+    let width = 0;
+    let height = 0;
+    let nodes = [];
+    let cols = 0;
+    let rows = 0;
+    const spacing = 48;
+    let time = 0;
+
+    const mouse = { x: -1000, y: -1000, targetX: -1000, targetY: -1000, isOver: false };
+
+    function initGrid() {
+      if (!canvas || !canvas.parentElement) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+
+      width = rect.width || canvas.parentElement.clientWidth || 800;
+      height = rect.height || canvas.parentElement.clientHeight || 360;
+
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.imageSmoothingEnabled = false;
+      ctx.scale(dpr, dpr);
+
+      cols = Math.floor(width / spacing);
+      rows = Math.floor(height / spacing);
+
+      nodes = [];
+      const startX = (width - cols * spacing) / 2;
+      const startY = (height - rows * spacing) / 2;
+
+      for (let r = 0; r <= rows; r++) {
+        for (let c = 0; c <= cols; c++) {
+          const ox = startX + c * spacing;
+          const oy = startY + r * spacing;
+          nodes.push({
+            x: ox,
+            y: oy,
+            originX: ox,
+            originY: oy,
+            vx: 0,
+            vy: 0,
+            r: r,
+            c: c
+          });
+        }
+      }
+    }
+
+    canvas.addEventListener('mousemove', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      mouse.targetX = e.clientX - rect.left;
+      mouse.targetY = e.clientY - rect.top;
+      mouse.isOver = true;
+    });
+
+    canvas.addEventListener('mouseleave', () => {
+      mouse.isOver = false;
+      mouse.targetX = -1000;
+      mouse.targetY = -1000;
+    });
+
+    canvas.addEventListener('touchmove', (e) => {
+      if (e.touches.length > 0) {
+        const rect = canvas.getBoundingClientRect();
+        mouse.targetX = e.touches[0].clientX - rect.left;
+        mouse.targetY = e.touches[0].clientY - rect.top;
+        mouse.isOver = true;
+      }
+    }, { passive: true });
+
+    canvas.addEventListener('touchend', () => {
+      mouse.isOver = false;
+      mouse.targetX = -1000;
+      mouse.targetY = -1000;
+    });
+
+    function updateNodes() {
+      mouse.x += (mouse.targetX - mouse.x) * 0.15;
+      mouse.y += (mouse.targetY - mouse.y) * 0.15;
+
+      const pushRadius = 180;
+      const maxForce = 45;
+
+      for (let i = 0; i < nodes.length; i++) {
+        const node = nodes[i];
+
+        const waveX = Math.sin(time + node.originY * 0.02) * 2;
+        const waveY = Math.cos(time + node.originX * 0.02) * 2;
+
+        let targetX = node.originX + waveX;
+        let targetY = node.originY + waveY;
+
+        const dx = mouse.x - node.originX;
+        const dy = mouse.y - node.originY;
+        const dist = Math.hypot(dx, dy);
+
+        if (dist < pushRadius && mouse.isOver) {
+          const force = (1 - dist / pushRadius) * maxForce;
+          const angle = Math.atan2(dy, dx);
+          targetX -= Math.cos(angle) * force * 1.2;
+          targetY -= Math.sin(angle) * force * 1.2;
+        }
+
+        node.vx += (targetX - node.x) * 0.1;
+        node.vy += (targetY - node.y) * 0.1;
+        node.vx *= 0.78;
+        node.vy *= 0.78;
+
+        node.x += node.vx;
+        node.y += node.vy;
+      }
+    }
+
+    function renderMashrabiyaFacade() {
+      const hexRadius = spacing * 0.9;
+      const h = (hexRadius * Math.sqrt(3)) / 2;
+
+      for (let r = 0; r <= rows; r++) {
+        for (let c = 0; c <= cols; c++) {
+          const idx = r * (cols + 1) + c;
+          const node = nodes[idx];
+          if (!node) continue;
+
+          const cx = node.x;
+          const cy = node.y + (c % 2 === 1 ? h * 0.5 : 0);
+
+          const dx = mouse.x - cx;
+          const dy = mouse.y - cy;
+          const dist = Math.hypot(dx, dy);
+
+          const influence = Math.max(0, 1 - dist / 220);
+          const wave = (Math.sin(time * 1.5 + (cx + cy) * 0.008) + 1) * 0.15;
+          const apertureFactor = Math.min(0.92, Math.max(0.12, 0.25 + influence * 0.6 + wave));
+
+          for (let i = 0; i < 6; i++) {
+            const a1 = (i * Math.PI) / 3;
+            const a2 = ((i + 1) * Math.PI) / 3;
+            const midA = (a1 + a2) / 2;
+
+            const p1x = cx + Math.cos(a1) * (hexRadius * 0.48);
+            const p1y = cy + Math.sin(a1) * (hexRadius * 0.48);
+            const p2x = cx + Math.cos(a2) * (hexRadius * 0.48);
+            const p2y = cy + Math.sin(a2) * (hexRadius * 0.48);
+
+            const innerDist = hexRadius * 0.48 * (1 - apertureFactor);
+            const inX = cx + Math.cos(midA) * innerDist;
+            const inY = cy + Math.sin(midA) * innerDist;
+
+            ctx.beginPath();
+            ctx.moveTo(p1x, p1y);
+            ctx.lineTo(p2x, p2y);
+            ctx.lineTo(inX, inY);
+            ctx.closePath();
+
+            if (influence > 0.05) {
+              ctx.fillStyle = `rgba(13, 13, 13, ${(0.05 + influence * 0.18).toFixed(2)})`;
+              ctx.fill();
+              ctx.strokeStyle = '#0D0D0D';
+              ctx.lineWidth = 0.9;
+            } else {
+              ctx.strokeStyle = '#D0CEC5';
+              ctx.lineWidth = 0.6;
+            }
+            ctx.stroke();
+
+            ctx.fillStyle = dist < 180 ? '#0D0D0D' : '#BEBBB2';
+            ctx.fillRect(inX - 1, inY - 1, 2, 2);
+          }
+        }
+      }
+    }
+
+    function animate() {
+      time += 0.025;
+      updateNodes();
+
+      ctx.clearRect(0, 0, width, height);
+      renderMashrabiyaFacade();
+
+      requestAnimationFrame(animate);
+    }
+
+    let resizeTimeout;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimeout);
+      resizeTimeout = setTimeout(initGrid, 100);
+    });
+
+    setTimeout(() => {
+      initGrid();
+      animate();
+    }, 50);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RideCar Limousine Website Redesign | Andem Sai</title>
+    <meta name="description" content="UX Case Study on the redesign of RideCar Limousine's website. Migration from WordPress to Webflow with improved UX, accessibility, and performance." />
+    <meta name="keywords" content="UX Designer, UI Design, RideCar, Limousine, Webflow, Accessibility, Case Study" />
+    <link rel="canonical" href="https://yourdomain.com/ridecar" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="img/faviconblk.png" media="(prefers-color-scheme: light)">
+    <link rel="icon" href="img/faviconwhte.png" media="(prefers-color-scheme: dark)">
+    <script>
+      (function (c, s, q, u, a, r, e) {
+          c.hj=c.hj||function(){(c.hj.q=c.hj.q||[]).push(arguments)};
+          c._hjSettings = { hjid: a };
+          r = s.getElementsByTagName('head')[0];
+          e = s.createElement('script');
+          e.async = true;
+          e.src = q + c._hjSettings.hjid + u;
+          r.appendChild(e);
+      })(window, document, 'https://static.hj.contentsquare.net/c/csq-', '.js', 6406799);
+    </script>
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-2C8G747MPL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-2C8G747MPL');
+    </script>
+
+    <style>
+      :root {
+        --bg: #faf9f6; /* Warm, premium paper color */
+        --ink: #000000; /* Crisp, pure ink black */
+        --ink-soft: #333331; /* Subtle dark charcoal for body */
+        --ink-mute: #706f6c; /* Elegant muted tone for metadata */
+        --border: #e3e1db; /* Thin page rule lines */
+        
+        --font-family: "Inter", system-ui, -apple-system, sans-serif;
+        --weight-reg: 400;
+        --weight-heavy: 800;
+        --max-width: 800px; /* Optimal measure for document layout */
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background-color: var(--bg);
+      }
+
+      body {
+        background-color: var(--bg);
+        color: var(--ink);
+        font-family: var(--font-family);
+        font-weight: var(--weight-reg);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        padding: 0 24px;
+      }
+
+      /* Document Container Layout */
+      .doc-container {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 64px 0 120px 0;
+      }
+
+      @media (max-width: 768px) {
+        .doc-container {
+          padding: 32px 0 80px 0;
+        }
+      }
+
+      /* Strict Two-Weight Typographic Hierarchy */
+      h1, h2, h3, h4 {
+        font-weight: var(--weight-heavy);
+        color: var(--ink);
+        letter-spacing: -0.03em;
+      }
+
+      .heavy-title {
+        font-size: clamp(2.2rem, 5.5vw, 3.4rem);
+        line-height: 1.1;
+        margin-bottom: 24px;
+      }
+
+      .section-title {
+        font-size: 0.75rem;
+        font-weight: var(--weight-heavy);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--ink);
+        padding-bottom: 8px;
+        border-bottom: 2px solid var(--ink);
+        margin-bottom: 32px;
+      }
+
+      .meta-label {
+        font-size: 0.75rem;
+        font-weight: var(--weight-heavy);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--ink-mute);
+      }
+
+      .meta-value {
+        font-size: 0.85rem;
+        font-weight: var(--weight-reg);
+        color: var(--ink-soft);
+      }
+
+      .body-text {
+        font-size: 1rem;
+        font-weight: var(--weight-reg);
+        color: var(--ink-soft);
+        line-height: 1.6;
+      }
+
+      /* Interactive Elements */
+      a {
+        color: inherit;
+        text-decoration: none;
+        transition: opacity 0.15s ease;
+      }
+      a:hover {
+        opacity: 0.75;
+      }
+
+      /* Header (Sticky Placeholder Style matching layout template) */
+      #header-placeholder {
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 24px;
+        margin-bottom: 64px;
+      }
+
+      .section-block {
+        padding-top: 40px;
+        margin-bottom: 64px;
+      }
+
+      /* Visual Assets and Images styling matching your design footprint */
+      .case-img {
+        width: 100%;
+        height: auto;
+        display: block;
+        padding: 6px;
+        margin-top: 24px;
+      }
+
+      /* Embedded Grid blocks */
+      .grid-2col {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 32px;
+        margin-bottom: 32px;
+      }
+
+      @media (min-width: 768px) {
+        .grid-2col {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      /* Content Blocks (White paper look from layout style guide) */
+      .content-card {
+        background: #ffffff;
+        border: 1px solid var(--border);
+        padding: 32px;
+        border-radius: 2px;
+      }
+
+      /* Principle-ledger style alert blocks */
+      .callout-ledger {
+        background: #ffffff;
+        border: 1px solid var(--ink);
+        border-left: 6px solid var(--ink);
+        padding: 24px;
+        border-radius: 2px;
+        margin-top: 16px;
+      }
+
+      .callout-ledger ul {
+        list-style: none;
+      }
+
+      /* Audit and discovery blocks */
+      .audit-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+        margin-top: 24px;
+      }
+
+      @media (min-width: 640px) {
+        .audit-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+
+      .audit-cell {
+        background: #ffffff;
+        border: 1px solid var(--border);
+        padding: 20px;
+        border-radius: 2px;
+      }
+      
+      .audit-cell.red { border-top: 3px solid #b91c1c; }
+      .audit-cell.yellow { border-top: 3px solid #d97706; }
+      .audit-cell.blue { border-top: 3px solid #2563eb; }
+
+      .audit-cell .title {
+        font-size: 0.85rem;
+        font-weight: var(--weight-heavy);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 8px;
+      }
+
+      header.letterhead {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 32px;
+    margin-bottom: 64px;
+  }
+
+  header.letterhead .identity {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  header.letterhead .identity .name {
+    font-weight: var(--weight-heavy);
+    font-size: 1rem;
+    letter-spacing: -0.02em;
+  }
+
+  header.letterhead nav {
+    display: flex;
+    gap: 20px;
+  }
+
+  header.letterhead nav a {
+    font-size: 0.75rem;
+    font-weight: var(--weight-heavy);
+    letter-spacing: 0.05em;
+    color: var(--ink-soft);
+  }
+
+      /* Architecture Directory Layouts */
+      .directory-container {
+        border: 1px solid var(--border);
+        background: #ffffff;
+        border-radius: 2px;
+        margin-top: 16px;
+        overflow: hidden;
+      }
+
+      .directory-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 24px;
+      }
+
+      @media (min-width: 640px) {
+        .directory-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        @media (min-width: 992px) or (all) {
+          .directory-grid {
+            grid-template-columns: repeat(4, 1fr);
+          }
+        }
+      }
+
+      .directory-col h4 {
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        border-bottom: 1px solid var(--ink);
+        padding-bottom: 6px;
+        margin-bottom: 12px;
+      }
+
+      .directory-col ul {
+        list-style: none;
+        font-size: 0.85rem;
+        color: var(--ink-soft);
+      }
+
+      .directory-col ul li {
+        margin-bottom: 6px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .directory-col ul li::before {
+        content: "—";
+        color: var(--ink-mute);
+      }
+
+      /* Operational Metrics Framework */
+      .metrics-register {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1px;
+        background: var(--border);
+        border: 1px solid var(--border);
+        border-radius: 2px;
+        overflow: hidden;
+        margin-top: 32px;
+      }
+
+      @media (min-width: 640px) {
+        .metrics-register {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+
+      .metric-box {
+        background: #ffffff;
+        padding: 24px;
+        text-align: center;
+      }
+
+      .metric-box .val {
+        font-size: 2.5rem;
+        font-weight: var(--weight-heavy);
+        letter-spacing: -0.04em;
+        color: var(--ink);
+        line-height: 1;
+      }
+
+      .metric-box .lbl {
+        font-size: 0.7rem;
+        font-weight: var(--weight-heavy);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--ink-mute);
+        margin-top: 8px;
+      }
+
+      /* Strict Ledger Tables */
+      .ledger-table-wrapper {
+        border: 1px solid var(--border);
+        background: #ffffff;
+        border-radius: 2px;
+        overflow-x: auto;
+        margin-bottom: 32px;
+      }
+
+      table.ledger-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.85rem;
+        text-align: left;
+      }
+
+      table.ledger-table th {
+        background: var(--bg);
+        font-weight: var(--weight-heavy);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        font-size: 0.7rem;
+        padding: 12px 16px;
+        border-bottom: 2px solid var(--ink);
+      }
+
+      table.ledger-table td {
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--border);
+        color: var(--ink-soft);
+      }
+
+      table.ledger-table tr:last-child td {
+        border-bottom: none;
+      }
+
+      /* Interaction Image Structure */
+      .interaction-wrapper {
+        padding: 32px;
+        margin-top: 24px;
+        text-align: center;
+      }
+
+      .image-container {
+        max-width: 100%;
+        margin: 0 auto;
+        position: relative;
+      }
+
+      .image-container img {
+        max-width: 100%;
+        height: auto;
+      }
+
+      /* Minimal Document Form Action Triggers */
+      .btn-doc {
+        display: inline-flex;
+        align-items: center;
+        font-size: 0.8rem;
+        font-weight: var(--weight-heavy);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        padding: 10px 18px;
+        border: 1px solid var(--ink);
+        background: var(--ink);
+        color: var(--bg);
+        border-radius: 2px;
+        cursor: pointer;
+      }
+
+      .btn-doc:hover {
+        background: transparent;
+        color: var(--ink);
+        opacity: 1;
+      }
+
+      .btn-doc.sec {
+        background: transparent;
+        border: 1px solid var(--border);
+        color: var(--ink-soft);
+      }
+
+      .btn-doc.sec:hover {
+        border-color: var(--ink);
+        color: var(--ink);
+      }
+
+      .action-stack {
+        display: flex;
+        justify-content: center;
+        gap: 16px;
+        padding: 48px 0;
+      }
+
+      /* Footer Layout Blueprint */
+      footer.doc-footer {
+        border-top: 1px solid var(--border);
+        padding-top: 32px;
+        margin-top: 64px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+
+      footer.doc-footer .stamp {
+        font-size: 0.75rem;
+        font-weight: var(--weight-heavy);
+        color: var(--ink-mute);
+      }
+
+      footer.doc-footer .links {
+        display: flex;
+        gap: 16px;
+      }
+
+      footer.doc-footer .links a {
+        font-size: 0.75rem;
+        font-weight: var(--weight-heavy);
+        color: var(--ink-soft);
+      }
+
+      /* List Structures */
+      .ledger-list {
+        list-style: none;
+        margin-top: 16px;
+      }
+
+      .ledger-list li {
+        position: relative;
+        padding-left: 20px;
+        margin-bottom: 12px;
+        font-size: 0.95rem;
+        color: var(--ink-soft);
+      }
+
+      .ledger-list li::before {
+        content: "•";
+        position: absolute;
+        left: 0;
+        color: var(--ink);
+        font-weight: var(--weight-heavy);
+      }
+    </style>
+  </head>
+
+  <body>
+
+    <div class="doc-container">
+ 
+      <header class="letterhead">
+        <div class="identity">
+          <a class="name" href="index.html">Sai Andem</a>
+          <span class="meta-label" style="font-size: 0.65rem;">Product Designer</span>
+        </div>
+        <nav>
+          <a href="https://www.dropbox.com/scl/fi/vnh6ht4pba1sj4qq8kqdt/SAI-SRIVATHSAV-ANDEM-Product-Designer.pdf?rlkey=dythpkh9mq58cmncmorz0kkv4&st=12jqouxp&dl=0" target="_blank" rel="noreferrer">RESUME</a>
+        </nav>
+      </header>
+
+      <main>
+        
+        <section class="hero-section" style="margin-bottom: 64px;">
+          <h1 class="heavy-title">Website Redesign - RideCar Limousine</h1>
+          <p class="body-text" style="font-size: 1.25rem; color: var(--ink-soft); max-width: 640px;">
+            Redesigning and Migrating from WordPress to Webflow with a focus on accessibility, performance and visual clarity
+          </p>
+        </section>
+
+        <section class="section-block">
+          <div class="grid-2col">
+            <div>
+              <h2 class="section-title">Project Overview</h2>
+              <p class="body-text" style="text-align: justify;">
+                I led the redesign of RideCar Limousine’s website, migrating it from WordPress to Webflow to enhance <strong>responsiveness, information architecture, and accessibility</strong>. This included creating a new sitemap, designing a component library, and collaborating with developers for a pixel-perfect build. The project also included SEO enhancement, performance optimization, and visual refinement through interaction design.
+              </p>
+            </div>
+            <div>
+              <img src="img/ridecar/ride19.png" alt="Overview Diagram" class="case-img" style="margin-top: 0;">
+            </div>
+          </div>
+
+          <div class="grid-2col" style="margin-top: 48px;">
+            <div class="content-card">
+              <h3 style="font-size: 1.15rem; margin-bottom: 12px;">Challenge</h3>
+              <p class="body-text" style="text-align: justify; font-size: 0.95rem;">
+                The original site lacked intuitive navigation, modern visuals, and accessibility compliance. Hidden CTAs, poor mobile responsiveness, and inconsistent structure hurt usability. We had to transform this into a <strong>scalable, branded, and inclusive digital experience</strong>.
+              </p>
+            </div>
+            <div class="content-card">
+              <h3 style="font-size: 1.15rem; margin-bottom: 12px;">Goals</h3>
+              <p class="body-text" style="font-size: 0.95rem; line-height: 1.8;">
+                • Migrate to Webflow with modular design components<br>
+                • Create a consistent, accessible, modern user experience<br>
+                • Enhance usability, SEO, performance and engagement metrics<br>
+                • Build a scalable style guide for long-term growth
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-block">
+          <h2 class="section-title">Insights Summary</h2>
+          <div class="callout-ledger">
+            <ul>
+              <li style="margin-bottom: 16px; font-size: 0.95rem;">
+                <strong>Accessibility-first design</strong> dramatically improved user inclusion and usability.
+              </li>
+              <li style="margin-bottom: 16px; font-size: 0.95rem;">
+                <strong>Microinteractions and animation</strong> brought life to the brand without compromising performance.
+              </li>
+              <li style="margin-bottom: 16px; font-size: 0.95rem;">
+                <strong>Migrating to Webflow</strong> enabled real-time updates and empowered non-developers.
+              </li>
+              <li style="font-size: 0.95rem;">
+                A scalable <strong>style guide</strong> ensured long-term maintainability and consistency.
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="section-block">
+          <h2 class="section-title">Design Process</h2>
+          
+          <div style="margin-bottom: 48px;">
+            <h3 style="font-size: 1.25rem; margin-bottom: 8px;">1. Discovery & Research</h3>
+            <p class="body-text">Conducted heuristic evaluation and accessibility audits using WAVE and Axe tools. Identified <strong>36+ WCAG violations</strong> including missing alt tags, poor contrast, and focus states. Redundant content and poor responsiveness were flagged for redesign.</p>
+            
+            <div class="audit-grid">
+              <div class="audit-cell red">
+                <p class="title">Missing Alt Tags</p>
+                <p class="body-text" style="font-size: 0.88rem;">Numerous images lacked descriptive alternative text, creating barriers for screen readers.</p>
+              </div>
+              <div class="audit-cell yellow">
+                <p class="title">Poor Color Contrast</p>
+                <p class="body-text" style="font-size: 0.88rem;">Text and background combinations failed WCAG contrast ratios.</p>
+              </div>
+              <div class="audit-cell blue">
+                <p class="title">Focus States Missing</p>
+                <p class="body-text" style="font-size: 0.88rem;">Interactive elements lacked clear focus indicators, harming keyboard navigation.</p>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-bottom: 48px;">
+            <h3 style="font-size: 1.25rem; margin-bottom: 8px;">2. Information Architecture</h3>
+            <p class="body-text">Created a streamlined sitemap addressing various user goals: bookings, corporate inquiries, service area exploration. <strong>Card sorting</strong> validated logical grouping of pages.</p>
+            
+            <div style="margin-top: 24px;">
+              <span class="meta-label" style="font-size: 0.65rem;">Site Content Structure</span>
+              <div class="directory-container">
+                <div class="directory-grid">
+                  <div class="directory-col">
+                    <h4>Primary Navigation</h4>
+                    <ul>
+                      <li>Home</li>
+                      <li>Services</li>
+                      <li>Business</li>
+                      <li>City Guide</li>
+                      <li>Blog</li>
+                      <li>Help Center</li>
+                    </ul>
+                  </div>
+                  <div class="directory-col">
+                    <h4>Service Subpages</h4>
+                    <ul>
+                      <li>Private Aviation</li>
+                      <li>Executive Travel</li>
+                      <li>Meetings & Events</li>
+                      <li>Roadshows</li>
+                      <li>Partnerships</li>
+                      <li>Travel Agencies</li>
+                    </ul>
+                  </div>
+                  <div class="directory-col">
+                    <h4>Support & Legal</h4>
+                    <ul>
+                      <li>Contact Us</li>
+                      <li>Careers</li>
+                      <li>FAQ</li>
+                      <li>Privacy Policy</li>
+                      <li>Terms of Service</li>
+                      <li>Accessibility</li>
+                    </ul>
+                  </div>
+                  <div class="directory-col">
+                    <h4>Footer Links</h4>
+                    <ul>
+                      <li>About RideCar</li>
+                      <li>Testimonials</li>
+                      <li>Press</li>
+                      <li>Blog</li>
+                      <li>Terms of Service</li>
+                      <li>Privacy Policy</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-bottom: 48px;">
+            <h3 style="font-size: 1.25rem; margin-bottom: 8px;">3. Component Library</h3>
+            <p class="body-text">Designed and documented reusable components in Figma including a responsive <strong>nav bar, mega footer, forms, cards, buttons</strong> with hover/focus states, and grouped links for high scalability and accessibility.</p>
+            <img src="img/ridecar/Text and Color Styles.png" alt="Figma component library" class="case-img" />
+          </div>
+
+          <div style="margin-bottom: 48px;">
+            <h3 style="font-size: 1.25rem; margin-bottom: 8px;">4. Hi-Fi Prototyping</h3>
+            <p class="body-text">Designed <strong>35+ screens</strong> for desktop and mobile. Prioritized clarity, scannable layouts, strong CTA hierarchy and storytelling with imagery and iconography. Prototypes shared with stakeholders for feedback and iteration.</p>
+            <img src="img/ridecar/ridemock0.png" alt="Hi-fi screens" class="case-img" />
+          </div>
+
+          <div style="margin-bottom: 48px;">
+            <h3 style="font-size: 1.25rem; margin-bottom: 8px;">5. Interactions & Animation</h3>
+            <p class="body-text">Created 7 interactive graphics using <strong>After Effects</strong>. Microinteractions (collapsible menus, button transitions, hover states) were added to improve interactivity and engagement while meeting motion accessibility preferences.</p>
+            
+            <div class="interaction-wrapper">
+              <div class="image-container">
+                <img src="img/ridecar/ridebase1.png" alt="Base Image" class="base-image">
+                <img src="img/ridecar/ridebase2.png" alt="Overlay Image" class="overlay-image">
+              </div>
+              <p class="body-text" style="font-size: 0.8rem; color: var(--ink-mute); margin-top: 12px;">Hover over the image to see the effect.</p>
+            </div>
+          </div>
+
+          <div>
+            <h3 style="font-size: 1.25rem; margin-bottom: 8px;">6. Development Handoff</h3>
+            <p class="body-text" style="text-align: justify;">
+              I ensured a smooth Figma to Webflow handoff by clear communication through labelled design assets, structured design guide and responsive prototype. I set up the Figma prototype, <strong>leveraging Dev Mode, and provided detailed documentation</strong>. I also held a handoff meeting with the developers.
+              <br><br>
+              I organized <strong>rigorous testing across devices and browsers</strong>, to minimize developer bottlenecks, I provided an <strong>instructional document</strong> for well-structured CMS collections in Webflow. This approach helped guarantee the final site mirrored the Figma design and was user-friendly.
+            </p>
+          </div>
+        </section>
+
+        <section class="section-block">
+          <h2 class="section-title">Accessibility & Performance</h2>
+          <div class="grid-2col" style="align-items: center;">
+            <div class="content-card">
+              <h3 style="font-size: 1.15rem; margin-bottom: 12px;">Pre-redesign Performance</h3>
+              <p class="body-text" style="font-size: 0.95rem;">
+                The original site had a website performance score of <strong>61</strong>, with key issues including blocking scripts, non-optimized images, and missing metadata. Accessibility was rated at <strong>66</strong> due to lack of alt attributes, focus indicators, and semantic structure.
+              </p>
+            </div>
+            <div>
+              <img src="img/ridecar/ride9.jpeg" alt="Lighthouse performance report" class="case-img" style="margin-top: 0;" />
+            </div>
+          </div>
+        </section>
+
+        <section class="section-block">
+          <h2 class="section-title">Mobile App Prototype for Drivers</h2>
+          <p class="body-text">A lightweight Android app prototype was also developed to support RideCar drivers. It helps <strong>manage ride status, payments, and view rider notes</strong> and preferences in real time.</p>
+          <img src="img/ridecar/ride10.png" alt="Driver App Screens" class="case-img" style="max-height: 32rem; object-cover: true;" />
+        </section>
+
+        <section class="section-block">
+          <h2 class="section-title">Results & Business Impact</h2>
+          
+          <div class="ledger-table-wrapper">
+            <table class="ledger-table">
+              <thead>
+                <tr>
+                  <th>Metric</th>
+                  <th>Before</th>
+                  <th>After (4 months)</th>
+                  <th>Improvement</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Monthly Organic Traffic</strong></td>
+                  <td>~2,100</td>
+                  <td>~2,365</td>
+                  <td><strong>⬆️ +12.6%</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Website Reach</strong></td>
+                  <td>Baseline</td>
+                  <td>+21%</td>
+                  <td><strong>⬆️</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Avg. Session Duration</strong></td>
+                  <td>1 min 12 sec</td>
+                  <td>2 min 8 sec</td>
+                  <td><strong>⬆️ +85%</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Bounce Rate</strong></td>
+                  <td>63.4%</td>
+                  <td>46.9%</td>
+                  <td><strong>⬇️ -26%</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Accessibility Score</strong></td>
+                  <td>66/100</td>
+                  <td>100/100</td>
+                  <td><strong>✅ Full compliance</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Booking Conversions (est.)</strong></td>
+                  <td>Moderate</td>
+                  <td>+18% uplift</td>
+                  <td><strong>⬆️ Post-redesign</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Mobile compatibility</strong></td>
+                  <td>No</td>
+                  <td>Yes</td>
+                  <td><strong>✅ Responsive design</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="metrics-register">
+            <div class="metric-box">
+              <p class="val">+21%</p>
+              <p class="lbl">Website Reach</p>
+            </div>
+            <div class="metric-box">
+              <p class="val">+12.6%</p>
+              <p class="lbl">Traffic Growth</p>
+            </div>
+            <div class="metric-box">
+              <p class="val">+85%</p>
+              <p class="lbl">Avg. Session Duration</p>
+            </div>
+            <div class="metric-box">
+              <p class="val">-26%</p>
+              <p class="lbl">Bounce Rate</p>
+            </div>
+            <div class="metric-box">
+              <p class="val">100/100</p>
+              <p class="lbl">Accessibility Score</p>
+            </div>
+            <div class="metric-box">
+              <p class="val">+18%</p>
+              <p class="lbl">Booking Conversions</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-block">
+          <h2 class="section-title">Key Takeaways</h2>
+          <ul class="ledger-list">
+            <li>Performance and SEO optimization led to tangible business improvements.</li>
+            <li>Microinteractions and animations, added polish and engagement without compromising performance or accessibility.</li>
+            <li>Accessibility-first approach resolved 36+ compliance issues, achieving a perfect accessibility score of 100.</li>
+          </ul>
+        </section>
+
+        <div class="action-stack">
+          <a href="index.html#work" class="btn-doc sec">← Back to Case Studies</a>
+          <a href="#" class="btn-doc">Back to top</a>
+        </div>
+
+      </main>
+
+      <footer class="doc-footer">
+        <span class="stamp">© 2026 SAI ANDEM — PORTFOLIO</span>
+        <div class="links">
+          <a href="https://www.linkedin.com/in/saia1/" target="_blank" rel="noopener noreferrer">LINKEDIN</a>
+          <a href="mailto:andems1994@gmail.com">GMAIL</a>
+        </div>
+      </footer>
+
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script src="script.js"></script>
+    <script>
+      fetch('header.html')
+        .then(response => response.text())
+        .then(data => {
+          document.getElementById('header-placeholder').innerHTML = data;
+        });
+    </script>
+  </body>
+</html>

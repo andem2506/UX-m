@@ -1,0 +1,792 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sai Andem — Product Designer</title>
+<meta name="description" content="Product designer focused on operational systems, enterprise workflows, and scalable user experiences. Selected work for stadium-scale operations, enterprise compliance, mobility, community, and consumer products." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #faf9f6; /* Warm, premium paper color */
+    --ink: #000000; /* Crisp, pure ink black */
+    --ink-soft: #333331; /* Subtle dark charcoal for body */
+    --ink-mute: #706f6c; /* Elegant muted tone for metadata */
+    --border: #e3e1db; /* Thin page rule lines */
+    
+    --font-family: "Inter", system-ui, -apple-system, sans-serif;
+    --weight-reg: 400;
+    --weight-heavy: 800;
+    --max-width: 800px; /* Optimal measure for document layout */
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg);
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-family);
+    font-weight: var(--weight-reg);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    padding: 0 24px;
+  }
+
+  /* Document Container Layout */
+  .doc-container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 64px 0 120px 0;
+  }
+
+  @media (max-width: 768px) {
+    .doc-container {
+      padding: 32px 0 80px 0;
+    }
+  }
+
+  /* Strict Two-Weight Typographic Hierarchy */
+  h1, h2, h3, h4 {
+    font-weight: var(--weight-heavy);
+    color: var(--ink);
+    letter-spacing: -0.03em;
+  }
+
+  .heavy-title {
+    font-size: clamp(2.2rem, 5.5vw, 3.4rem);
+    line-height: 1.1;
+    margin-bottom: 24px;
+  }
+
+  .section-title {
+    font-size: 0.75rem;
+    font-weight: var(--weight-heavy);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink);
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--ink);
+    margin-bottom: 32px;
+  }
+
+  .meta-label {
+    font-size: 0.75rem;
+    font-weight: var(--weight-heavy);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-mute);
+  }
+
+  .meta-value {
+    font-size: 0.85rem;
+    font-weight: var(--weight-reg);
+    color: var(--ink-soft);
+  }
+
+  .body-text {
+    font-size: 1rem;
+    font-weight: var(--weight-reg);
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+
+  /* Interactive Elements */
+  a {
+    color: inherit;
+    text-decoration: none;
+    transition: opacity 0.15s ease;
+  }
+  a:hover {
+    opacity: 0.75;
+  }
+
+  /* Header (Letterhead Style) */
+  header.letterhead {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 32px;
+    margin-bottom: 64px;
+  }
+
+  header.letterhead .identity {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  header.letterhead .identity .name {
+    font-weight: var(--weight-heavy);
+    font-size: 1rem;
+    letter-spacing: -0.02em;
+  }
+
+  header.letterhead nav {
+    display: flex;
+    gap: 20px;
+  }
+
+  header.letterhead nav a {
+    font-size: 0.75rem;
+    font-weight: var(--weight-heavy);
+    letter-spacing: 0.05em;
+    color: var(--ink-soft);
+  }
+
+  /* Hero Section */
+  .hero-section {
+    margin-bottom: 80px;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  @media (min-width: 768px) {
+    .hero-grid {
+      grid-template-columns: 2.5fr 1fr;
+      align-items: center;
+    }
+  }
+
+  .hero-lead {
+    margin-top: 16px;
+    margin-bottom: 32px;
+    max-width: 540px;
+  }
+
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.75rem;
+    font-weight: var(--weight-heavy);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    background: #ffffff;
+    border-radius: 2px;
+  }
+
+  .status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #000000;
+  }
+
+  /* Simple high-contrast button stack */
+  .btn-doc {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.8rem;
+    font-weight: var(--weight-heavy);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 10px 18px;
+    border: 1px solid var(--ink);
+    background: var(--ink);
+    color: var(--bg);
+    border-radius: 2px;
+  }
+
+  .btn-doc:hover {
+    background: transparent;
+    color: var(--ink);
+    opacity: 1;
+  }
+
+  .btn-doc.sec {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--ink-soft);
+  }
+
+  .btn-doc.sec:hover {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+
+  .portrait-img {
+    width: 240px;
+
+
+  }
+
+  /* Project Register Layout */
+  .project-register {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 80px;
+  }
+
+  .project-entry {
+    display: block;
+    border: 1px solid var(--border);
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 2px;
+    position: relative; /* Context anchor for absolute images */
+    overflow: visible;
+  }
+
+  .project-entry:hover {
+    border-color: var(--ink);
+    opacity: 1;
+  }
+
+  /* HOVER IMAGE CORE ARCHITECTURE */
+  .project-hover-img {
+    position: absolute;
+    width: 360px; /* Optimized layout footprint */
+    height: auto;
+    
+    /* Absolute State Triggers */
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.24s cubic-bezier(0.25, 1, 0.5, 1), transform 0.24s cubic-bezier(0.25, 1, 0.5, 1);
+    z-index: 50;
+  }
+
+  /* Specific Positioning rules for Featured (Wide) card vs Secondary (Split-Grid) cards */
+  .featured-card .project-hover-img {
+    right: 24px;
+    top: 50%;
+    transform: translateY(-50%) scale(0.96);
+  }
+
+  .secondary-grid .project-entry .project-hover-img {
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -46%) scale(0.94);
+  }
+
+  /* Trigger States on Container Hover */
+  .project-entry:hover .project-hover-img {
+    opacity: 1;
+  }
+
+  .featured-card:hover .project-hover-img {
+    transform: translateY(-50%) scale(1);
+  }
+
+  .secondary-grid .project-entry:hover .project-hover-img {
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  /* Layout safeguards to preserve typography legibility during active reveal layers */
+  @media (min-width: 769px) {
+    .featured-card:hover .project-summary {
+      max-width: 60%;
+    }
+    .secondary-grid .project-entry:hover .project-summary,
+    .secondary-grid .project-entry:hover .project-sub,
+    .secondary-grid .project-entry:hover .project-tags {
+      opacity: 0.15;
+      transition: opacity 0.2s ease;
+    }
+  }
+
+  .project-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .project-title-group {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .project-title {
+    font-size: 1.15rem;
+    font-weight: var(--weight-heavy);
+    letter-spacing: -0.02em;
+  }
+
+  .project-sub {
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+    font-weight: var(--weight-reg);
+    transition: opacity 0.2s ease;
+  }
+
+  .project-index {
+    font-size: 0.75rem;
+    font-weight: var(--weight-heavy);
+    color: var(--ink-mute);
+  }
+
+  .project-summary {
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 2;
+    transition: max-width 0.2s ease, opacity 0.2s ease;
+  }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 2;
+    transition: opacity 0.2s ease;
+  }
+
+  .doc-tag {
+    font-size: 0.7rem;
+    font-weight: var(--weight-heavy);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    color: var(--ink-soft);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 2px 8px;
+    border-radius: 2px;
+  }
+
+  /* High Contrast Operational Metrics Table */
+  .project-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px dashed var(--border);
+    padding-top: 16px;
+    gap: 16px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .metric-cell {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .metric-val {
+    font-size: 1.25rem;
+    font-weight: var(--weight-heavy);
+    color: var(--ink);
+    letter-spacing: -0.03em;
+  }
+
+  .metric-lbl {
+    font-size: 0.65rem;
+    font-weight: var(--weight-heavy);
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin-top: 2px;
+  }
+
+  /* Grid for supplementary works */
+  .secondary-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  @media (min-width: 640px) {
+    .secondary-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  /* Ledger-style principles grid */
+  .principles-ledger {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  @media (min-width: 640px) {
+    .principles-ledger {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .ledger-cell {
+    background: #ffffff;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .ledger-cell .num {
+    font-size: 0.75rem;
+    font-weight: var(--weight-heavy);
+    color: var(--ink-mute);
+    margin-bottom: 16px;
+  }
+
+  .ledger-cell h3 {
+    font-size: 1rem;
+    font-weight: var(--weight-heavy);
+    margin-bottom: 8px;
+  }
+
+  .ledger-cell p {
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+  }
+
+  /* Profile Layout */
+  .about-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  @media (min-width: 768px) {
+    .about-layout {
+      grid-template-columns: 1.8fr 1fr;
+      gap: 64px;
+    }
+  }
+
+  .about-bio p {
+    margin-bottom: 24px;
+  }
+
+  .about-meta-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    border-left: 2px solid var(--ink);
+    padding-left: 24px;
+  }
+
+  .meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  /* Footer layout */
+  footer.doc-footer {
+    border-top: 1px solid var(--border);
+    padding-top: 32px;
+    margin-top: 96px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  footer.doc-footer .stamp {
+    font-size: 0.75rem;
+    font-weight: var(--weight-heavy);
+    color: var(--ink-mute);
+  }
+
+  footer.doc-footer .links {
+    display: flex;
+    gap: 16px;
+  }
+
+  footer.doc-footer .links a {
+    font-size: 0.75rem;
+    font-weight: var(--weight-heavy);
+    color: var(--ink-soft);
+  }
+
+  .section-block {
+    padding-top: 80px;
+    margin-bottom: 32px;
+  }
+
+  /* Global Touch/Mobile Adjustments for Hover States */
+  @media (max-width: 768px) {
+    .project-hover-img {
+      display: none !important; /* Entirely dropped on mobile devices to streamline UX layout rules */
+    }
+    .featured-card:hover .project-summary {
+      max-width: 100% !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="doc-container">
+  
+  <header class="letterhead">
+    <div class="identity">
+      <a class="name" href="/">
+        Sai Andem
+      </a>
+      <span class="meta-label" style="font-size: 0.65rem;">Product Designer</span>
+    </div>
+    <nav>
+      <a href="https://docs.google.com/document/d/11mbmvmlF0XOn64ct2BzqG0XQS5Y1xaYh/preview" target="_blank" rel="noreferrer">RESUME</a>
+    </nav>
+  </header>
+
+  <main>
+    
+    <section class="hero-section">
+      <div class="hero-grid">
+        <div>
+          <div class="status-badge">
+            <span class="status-dot"></span> Available for UX/Product roles
+          </div>
+          <h1 class="heavy-title" style="margin-top: 24px;">I design operational systems that scale.</h1>
+          <p class="body-text hero-lead">
+            I specialize in research-driven, WCAG 2.1-compliant digital products, with deep expertise in Figma, high-fidelity prototyping, and Design Thinking.</p>
+          <div class="hero-actions">
+            <a class="btn-doc" href="https://docs.google.com/document/d/11mbmvmlF0XOn64ct2BzqG0XQS5Y1xaYh/preview" target="_blank" rel="noreferrer">
+              View Resume [PDF]
+            </a>
+            <a class="btn-doc sec" href="https://www.linkedin.com/in/andem1" target="_blank" rel="noreferrer">LinkedIn</a>
+            <a class="btn-doc sec" href="mailto:saiandem09@gmail.com">Email</a>
+          </div>
+        </div>
+        <div class="portrait-wrapper">
+          <img class="portrait-img" src="img/Andem-profile-pic-black.gif" alt="Sai Andem portrait" onerror="this.style.display='none'" />
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="section-block">
+      <h2 class="section-title">01 / SELECTED PROJECTS (2019 — 2026)</h2>
+      
+      <div class="project-register">
+        
+        <a href="PMR_Casestudy.html" target="_blank" rel="noreferrer" class="project-entry featured-card">
+          <div class="project-header">
+            <div class="project-title-group">
+              <h3 class="project-title">Park My Ride</h3>
+              <span class="project-sub">Real-Time Valet OS</span>
+            </div>
+            <span class="project-index">01. FEATURED</span>
+          </div>
+          <p class="project-summary">
+            A 3-sided valet parking system designed to ease customer stress, streamline organizer ops, and simplify check-ins for attendants. Led end-to-end UX design from research to real-time & offline-ready tools, resulting in a 93% task success rate and a 60% reduction in parking complaints.
+          </p>
+          <div class="project-tags">
+            <span class="doc-tag">Operations Systems</span>
+            <span class="doc-tag">Mobile UX</span>
+            <span class="doc-tag">Real-Time Infrastructure</span>
+          </div>
+          <div class="project-metrics">
+            <div class="metric-cell">
+              <span class="metric-val">−60%</span>
+              <span class="metric-lbl">Panic reports</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-val">−42%</span>
+              <span class="metric-lbl">Ticket resolution</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-val">+28%</span>
+              <span class="metric-lbl">Operator NPS</span>
+            </div>
+          </div>
+          <img class="project-hover-img" src="img/pmr/PMR-2.jpg" alt="Park My Ride interface system mockup" onerror="this.style.display='none'" />
+        </a>
+
+        <div class="secondary-grid">
+          
+          <div class="project-entry">
+            <div class="project-header">
+              <div class="project-title-group">
+                <h3 class="project-title" style="font-size: 1.1rem;">Complyn</h3>
+              </div>
+              <span class="project-index">02 [SOON]</span>
+            </div>
+            <p class="project-sub" style="font-size: 0.9rem; margin-bottom: 8px;">Enterprise Compliance Platform</p>
+            <p class="project-summary" style="font-size: 0.88rem; margin-bottom: 12px;">
+              Redesigned a high-stakes compliance workflow into a structured decision system, clarifying ownership, surfacing risk, and reducing time-to-action for enterprise operators.
+            </p>
+            <div class="project-tags" style="margin-bottom: 0;">
+              <span class="doc-tag">Workflow Optimization</span>
+              <span class="doc-tag">Decision Systems</span>
+            </div>
+            <img class="project-hover-img" src="complyn-preview.png" alt="Complyn interface system mockup" onerror="this.style.display='none'" />
+          </div>
+
+          <a href="Ridecar_Casestudy.html" target="_blank" rel="noreferrer" class="project-entry">
+            <div class="project-header">
+              <div class="project-title-group">
+                <h3 class="project-title" style="font-size: 1.1rem;">RideCar</h3>
+              </div>
+              <span class="project-index">03</span>
+            </div>
+            <p class="project-sub" style="font-size: 0.9rem; margin-bottom: 8px;">Mobility Platform</p>
+            <p class="project-summary" style="font-size: 0.88rem; margin-bottom: 12px;">
+              Redesigning and Migrating from WordPress to Webflow with a comprehensive focus on accessibility, high-level device performance, and visual clarity.
+            </p>
+            <div class="project-tags" style="margin-bottom: 0;">
+              <span class="doc-tag">Operational UX</span>
+              <span class="doc-tag">Service Ecosystem</span>
+            </div>
+            <img class="project-hover-img" src="img/ridecar/ride10.png" alt="RideCar interface system mockup" onerror="this.style.display='none'" />
+          </a>
+
+          <a href="bambus.html" target="_blank" rel="noreferrer" class="project-entry">
+            <div class="project-header">
+              <div class="project-title-group">
+                <h3 class="project-title" style="font-size: 1.1rem;">Bambus</h3>
+              </div>
+              <span class="project-index">04</span>
+            </div>
+            <p class="project-sub" style="font-size: 0.9rem; margin-bottom: 8px;">Community & E-commerce</p>
+            <p class="project-summary" style="font-size: 0.88rem; margin-bottom: 12px;">
+              Platform-level interaction system for community engagement, designed to scale social interactions without sacrificing structural clarity.
+            </p>
+            <div class="project-tags" style="margin-bottom: 0;">
+              <span class="doc-tag">Engagement Systems</span>
+              <span class="doc-tag">Platform Thinking</span>
+            </div>
+            <img class="project-hover-img" src="img/bambus/bam6.png" alt="Bambus interface system mockup" onerror="this.style.display='none'" />
+          </a>
+
+          <a href="concertBuddy.html" target="_blank" rel="noreferrer" class="project-entry">
+            <div class="project-header">
+              <div class="project-title-group">
+                <h3 class="project-title" style="font-size: 1.1rem;">Concert Buddy</h3>
+              </div>
+              <span class="project-index">05</span>
+            </div>
+            <p class="project-sub" style="font-size: 0.9rem; margin-bottom: 8px;">Research & Prototyping</p>
+            <p class="project-summary" style="font-size: 0.88rem; margin-bottom: 12px;">
+              Research-driven mobile companion for live events, designed around emotional UX moments and validated with field interviews and Maze rounds.
+            </p>
+            <div class="project-tags" style="margin-bottom: 0;">
+              <span class="doc-tag">Mobile Product</span>
+              <span class="doc-tag">Fan Experience</span>
+            </div>
+            <img class="project-hover-img" src="img/cBuddy/cB3.png" alt="Concert Buddy interface system mockup" onerror="this.style.display='none'" />
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+
+    <section id="approach" class="section-block">
+      <h2 class="section-title">02 / OPERATING PRINCIPLES</h2>
+      
+      <p class="heavy-title" style="font-size: 1.8rem; margin-bottom: 32px; max-width: 620px;">
+        A product designer's core responsibility is the removal of system ambiguity.
+      </p>
+
+      <div class="principles-ledger">
+        <div class="ledger-cell">
+          <span class="num">01 / ARCHITECTURE</span>
+          <div>
+            <h3>Systems First</h3>
+            <p>I design across surfaces that share state. customer, rider, and admin, so systems remain robust through real-world operations.</p>
+          </div>
+        </div>
+        
+        <div class="ledger-cell">
+          <span class="num">02 / RESEARCH</span>
+          <div>
+            <h3>Research in Context</h3>
+            <p>Field shadowing and deep user interviews drive the model. Decisions are consistently grounded in empirical evidence, not opinion.</p>
+          </div>
+        </div>
+
+        <div class="ledger-cell">
+          <span class="num">03 / COLLABORATION</span>
+          <div>
+            <h3>Cross-functional Partnership</h3>
+            <p>I build in partnership with PM, engineering, and operations owning the hand-offs, agile ceremonies, and necessary product tradeoffs.</p>
+          </div>
+        </div>
+
+        <div class="ledger-cell">
+          <span class="num">04 / METRICS</span>
+          <div>
+            <h3>Fast Iteration</h3>
+            <p>Aggressively refactor without losing the integrity of the product & levaraging metrics to interatively improve the product rooted in data.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section-block">
+      <h2 class="section-title">03 / PROFILE & BACKGROUND</h2>
+      
+      <div class="about-layout">
+        <div class="about-bio">
+          <p class="heavy-title" style="font-size: 1.8rem; margin-bottom: 20px;">Architect turned product designer.</p>
+          <p class="body-text" style="margin-bottom: 16px;">
+            My foundational training in Architectural design shaped my current lens: viewing digital interfaces as 
+            complex operational systems. I design with structural clarity, scale, and high environmental awareness & user empathy.
+          </p>
+          <p class="body-text">
+            Focusing primarily on enterprise environments, operations, mobile UX, and highly optimized FIGMA workflows. Currently pursuing full-time roles within the United States.
+          </p>
+          <div class="hero-actions" style="margin-top: 32px;">
+            <a class="btn-doc" href="https://docs.google.com/document/d/11mbmvmlF0XOn64ct2BzqG0XQS5Y1xaYh/preview" target="_blank" rel="noreferrer">Download Full Resume</a>
+            <a class="btn-doc sec" href="mailto:saiandem09@gmail.com">Get in touch</a>
+          </div>
+        </div>
+        
+        <div class="about-meta-list">
+          <div class="meta-item">
+            <span class="meta-label">Primary Role</span>
+            <span class="meta-value" style="font-weight: var(--weight-heavy);">Senior / Staff Product Designer</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Geography</span>
+            <span class="meta-value">USA (Remote-friendly)</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Focus</span>
+            <span class="meta-value">User experience · Product design</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Tooling Stack</span>
+            <span class="meta-value">Figma, FigJam, Maze, Jira, HTML/CSS</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="doc-footer">
+    <span class="stamp">© 2026 SAI ANDEM — PORTFOLIO</span>
+    <div class="links">
+      <a href="https://www.linkedin.com/in/andem1" target="_blank" rel="noreferrer">LINKEDIN</a>
+      <a href="mailto:saiandem09@gmail.com">Gmail</a>
+    </div>
+  </footer>
+
+</div>
+
+</body>
+</html>

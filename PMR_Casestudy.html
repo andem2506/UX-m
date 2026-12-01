@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sai Andem | Park My Ride</title>
+  <meta name="description" content="Case study: collapsing three operator tools into one real-time valet OS. −42% ticket resolution, +28% NPS, 200+ live data points." />
+
+  <script>
+    (function (c, s, q, u, a, r, e) {
+      c.hj=c.hj||function(){(c.hj.q=c.hj.q||[]).push(arguments)};
+      c._hjSettings = { hjid: a };
+      r = s.getElementsByTagName('head')[0];
+      e = s.createElement('script');
+      e.async = true;
+      e.src = q + c._hjSettings.hjid + u;
+      r.appendChild(e);
+    })(window, document, 'https://static.hj.contentsquare.net/c/csq-', '.js', 6406799);
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2C8G747MPL"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-2C8G747MPL');
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #faf9f6; /* Warm, premium paper color */
+      --ink: #000000; /* Crisp, pure ink black */
+      --ink-soft: #333331; /* Subtle dark charcoal for body */
+      --ink-mute: #706f6c; /* Elegant muted tone for metadata */
+      --border: #e3e1db; /* Thin page rule lines */
+      --border-dashed: #e3e1db;
+      
+      --font-family: "Inter", system-ui, -apple-system, sans-serif;
+      --weight-reg: 400;
+      --weight-heavy: 800;
+      --max-width: 800px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-family);
+      font-weight: var(--weight-reg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      padding: 0 24px;
+    }
+
+    .doc-container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 64px 0 120px 0;
+    }
+
+    @media (max-width: 768px) {
+      .doc-container { padding: 32px 0 80px 0; }
+    }
+
+    /* Typography Hierarchy */
+    h1, h2, h3, h4 {
+      font-weight: var(--weight-heavy);
+      color: var(--ink);
+      letter-spacing: -0.03em;
+    }
+
+    .heavy-title {
+      font-size: clamp(2.2rem, 5.5vw, 3.4rem);
+      line-height: 1.1;
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-size: 0.75rem;
+      font-weight: var(--weight-heavy);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--ink);
+      margin-bottom: 32px;
+      margin-top: 80px;
+    }
+
+    .meta-label {
+      font-size: 0.75rem;
+      font-weight: var(--weight-heavy);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-mute);
+    }
+
+    .meta-value {
+      font-size: 0.85rem;
+      font-weight: var(--weight-reg);
+      color: var(--ink-soft);
+    }
+
+    .body-text {
+      font-size: 1rem;
+      font-weight: var(--weight-reg);
+      color: var(--ink-soft);
+      line-height: 1.6;
+    }
+
+    .lede {
+      font-size: 1.15rem;
+      color: var(--ink-soft);
+      line-height: 1.6;
+      margin-bottom: 32px;
+    }
+
+    /* Links & Buttons */
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: opacity 0.15s ease;
+    }
+    a:hover { opacity: 0.75; }
+
+    .btn-doc {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: var(--weight-heavy);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 10px 18px;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--bg);
+      border-radius: 2px;
+    }
+    .btn-doc:hover {
+      background: transparent;
+      color: var(--ink);
+      opacity: 1;
+    }
+
+    /* Letterhead Header */
+    header.letterhead {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 32px;
+      margin-bottom: 64px;
+    }
+    header.letterhead .identity {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    header.letterhead .identity .name {
+      font-weight: var(--weight-heavy);
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+    }
+    header.letterhead nav { display: flex; gap: 20px; }
+    header.letterhead nav a {
+      font-size: 0.75rem;
+      font-weight: var(--weight-heavy);
+      letter-spacing: 0.05em;
+      color: var(--ink-soft);
+    }
+
+    /* Split Meta Info Layout */
+    .hero-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      padding: 32px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 48px;
+    }
+    @media (min-width: 640px) {
+      .hero-meta-grid { grid-template-columns: repeat(5, 1fr); }
+    }
+
+    /* Inline Text Badge */
+    .placeholder {
+      font-size: 0.75rem;
+      font-weight: var(--weight-heavy);
+      text-transform: uppercase;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--ink);
+      padding: 2px 6px;
+      border-radius: 2px;
+    }
+
+    /* Unified High Contrast Grid Blocks */
+    .block-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    @media (min-width: 640px) {
+      .block-grid.twocol { grid-template-columns: repeat(2, 1fr); }
+      .block-grid.threecol { grid-template-columns: repeat(3, 1fr); }
+      .block-grid.fourcol { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .block-entry {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      padding: 24px;
+      border-radius: 2px;
+    }
+    .block-entry h4 {
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+    }
+    .block-entry p, .block-entry ul {
+      font-size: 0.95rem;
+      color: var(--ink-soft);
+    }
+    .block-entry ul { list-style: none; }
+    .block-entry ul li::before {
+      content: "• ";
+      color: var(--ink-mute);
+    }
+
+    /* Shared Event Log Concept Row Styling */
+    .concept-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      padding: 24px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      margin-bottom: 16px;
+      border-radius: 2px;
+    }
+    @media (min-width: 768px) {
+      .concept-row { grid-template-columns: 0.5fr 1.5fr 2fr; gap: 32px; }
+    }
+    .concept-row.shipped {
+      border: 1px solid var(--ink);
+    }
+    .concept-row .concept-letter {
+      font-size: 1.8rem;
+      font-weight: var(--weight-heavy);
+      line-height: 1;
+    }
+    .concept-row h3 { font-size: 1.15rem; margin-bottom: 4px; }
+    
+    .showpiece-hero-frame {
+      width: 100%;
+      margin: 40px 0;
+      padding: 12px;
+    }
+    .showpiece-hero-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    /* Performance Metric Displays */
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--border);
+      background: #ffffff;
+      border-radius: 2px;
+      margin-bottom: 48px;
+    }
+    .metric-cell {
+      display: flex;
+      flex-direction: column;
+      padding: 24px;
+      text-align: center;
+    }
+    .metric-cell:not(:last-child) {
+      border-right: 1px solid var(--border);
+    }
+    .metric-val {
+      font-size: clamp(1.75rem, 4vw, 2.75rem);
+      font-weight: var(--weight-heavy);
+      color: var(--ink);
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+    .metric-lbl {
+      font-size: 0.65rem;
+      font-weight: var(--weight-heavy);
+      text-transform: uppercase;
+      color: var(--ink-mute);
+      margin-top: 8px;
+      letter-spacing: 0.05em;
+    }
+
+    /* High Contrast System Tables */
+    .table-wrapper {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      border-radius: 2px;
+      overflow-x: auto;
+      margin-bottom: 32px;
+    }
+    table.metrics-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    table.metrics-table th, table.metrics-table td {
+      padding: 14px 18px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--border);
+    }
+    table.metrics-table th {
+      font-size: 0.7rem;
+      font-weight: var(--weight-heavy);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-mute);
+      background: var(--bg);
+    }
+    table.metrics-table tr:last-child td { border-bottom: none; }
+    
+    .result-pill {
+      font-weight: var(--weight-heavy);
+      color: var(--ink);
+    }
+
+    /* Quotes and Feedback Elements */
+    .pull-quote {
+      font-size: 1.2rem;
+      font-weight: var(--weight-heavy);
+      letter-spacing: -0.02em;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+    blockquote.block-entry {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    /* Embedded Systems Graphics Styling */
+    img.system-asset {
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+      display: block;
+      margin-top: 16px;
+      border-radius: 2px;
+    }
+
+    /* Tags Stack */
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .doc-tag {
+      font-size: 0.7rem;
+      font-weight: var(--weight-heavy);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      color: var(--ink-soft);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 2px;
+    }
+
+    /* Footer Layout Rules */
+    footer.doc-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 32px;
+      margin-top: 96px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    footer.doc-footer .stamp {
+      font-size: 0.75rem;
+      font-weight: var(--weight-heavy);
+      color: var(--ink-mute);
+    }
+    footer.doc-footer .links { display: flex; gap: 16px; }
+    footer.doc-footer .links a {
+      font-size: 0.75rem;
+      font-weight: var(--weight-heavy);
+      color: var(--ink-soft);
+    }
+  </style>
+</head>
+
+<body>
+<div class="doc-container">
+
+  <header class="letterhead">
+    <div class="identity">
+      <a class="name" href="index.html">Sai Andem</a>
+      <span class="meta-label" style="font-size: 0.65rem;">Product Designer</span>
+    </div>
+    <nav>
+      <a href="https://www.dropbox.com/scl/fi/vnh6ht4pba1sj4qq8kqdt/SAI-SRIVATHSAV-ANDEM-Product-Designer.pdf?rlkey=dythpkh9mq58cmncmorz0kkv4&st=4yoce76z&dl=0" target="_blank" rel="noreferrer">RESUME</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <span class="meta-label" style="color: var(--ink); margin-bottom: 8px; display: block;">Case Study / Park My Ride</span>
+      <h1 class="heavy-title">One real-time platform for stadium level valet operations.</h1>
+      <p class="lede">
+        A driver/valet, customer and the admin operations into a single coordinated system, cutting ticket resolution time and rebuilding trust at stadium scale.
+      </p>
+
+      <div class="block-entry" style="margin-bottom: 48px;">
+        <span class="meta-label" style="margin-bottom: 4px; display: block;">TL;DR</span>
+        <p style="font-size: 1rem;">
+          Valet, Customer and admin lacked coordination causing race conditions, lost tickets, and customer parking panic. I led the design of a unified real-time valet app, a customer app, and admin dashboard sharing one platform. Piloted at a 9000 car capacity with measurable drops in panic reports and ticket resolution time.
+        </p>
+      </div>
+
+      <div class="hero-meta-grid">
+        <div>
+          <p class="meta-label">Role</p>
+          <p class="meta-value" style="font-weight: var(--weight-heavy);">UX Lead · Scrum Master</p>
+        </div>
+        <div>
+          <p class="meta-label">Team</p>
+          <p class="meta-value">2 Designers · 2 Fullstack Eng · 2 Django Eng</p>
+        </div>
+        <div>
+          <p class="meta-label">Timeline</p>
+          <p class="meta-value">6 Months</p>
+        </div>
+        <div>
+          <p class="meta-label">Platform</p>
+          <p class="meta-value">Valet App · Customer App · Admin Dashboard</p>
+        </div>
+        <div>
+          <p class="meta-label">Stack</p>
+          <p class="meta-value">Figma · Django · Jira · Maze</p>
+        </div>
+      </div>
+
+      <div class="metrics-strip">
+        <div class="metric-cell">
+          <span class="metric-val">−60%</span>
+          <span class="metric-lbl">Parking Panic Reports</span>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-val">−42%</span>
+          <span class="metric-lbl">Ticket Resolution Time</span>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-val">200+</span>
+          <span class="metric-lbl">Live Data Points</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">01 / Problem Framing</h2>
+      <p class="heavy-title" style="font-size: 1.8rem; margin-bottom: 24px; max-width: 680px;">Three screens, one lot, zero coordination.</p>
+      <p class="body-text" style="margin-bottom: 32px;">
+        Valets, dispatchers, and managers were operating the same physical lot through three different tools, none of which shared state. The result was systemic: customers panicked, parking wasted and the admin dealt with bad data.
+      </p>
+
+      <div class="block-grid fourcol">
+        <div class="block-entry">
+          <span class="meta-label" style="display: block; margin-bottom: 8px;">Context</span>
+          <h4>Valet parking at scale for large venues & stadiums</h4>
+          <p style="font-size: 0.88rem;">High-volume pre & post-event traffic created major bottlenecks in vehicle retrieval, causing delays, confusion, and customer frustration during drop-off & pickup operations.</p>
+        </div>
+        <div class="block-entry">
+          <span class="meta-label" style="display: block; margin-bottom: 8px;">User Problem</span>
+          <h4>Customers couldn't trust</h4>
+          <p style="font-size: 0.88rem;">Post-event retrieval averaged <span class="placeholder">45mins</span>. No live status meant customers panicked and called managers, who also had no status.</p>
+        </div>
+        <div class="block-entry">
+          <span class="meta-label" style="display: block; margin-bottom: 8px;">Business Problem</span>
+          <h4>Every dispute cost more than booking</h4>
+          <p style="font-size: 0.88rem;">Disputes took <span class="placeholder">50% more than average time</span> to resolve because no system held a unified event timeline.</p>
+        </div>
+        <div class="block-entry">
+          <span class="meta-label" style="display: block; margin-bottom: 8px;">Constraints</span>
+          <h4>To work within</h4>
+          <ul style="font-size: 0.88rem; margin-top: 4px;">
+            <li>Peak demand within a 30-45min window</li>
+            <li>First pilot with no established workflows</li>
+            <li>Coordinating multiple zones</li>
+            <li>Deadzones in lots</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">02 / Objectives &amp; Success Metrics</h2>
+      <p class="heavy-title" style="font-size: 1.8rem; margin-bottom: 32px;">What win-win means for users and the business.</p>
+
+      <div class="block-grid twocol">
+        <div class="block-entry">
+          <span class="meta-label" style="display: block; margin-bottom: 12px;">User Goals</span>
+          <ul>
+            <li>Know where my car is, without asking.</li>
+            <li>Retrieve in under 5 minutes from the request tap.</li>
+            <li>Recover gracefully when phone dies or signal drops.</li>
+            <li>Trust a wrong-car handoff is impossible.</li>
+          </ul>
+        </div>
+        <div class="block-entry">
+          <span class="meta-label" style="display: block; margin-bottom: 12px;">Business Goals</span>
+          <ul>
+            <li>Win the stadium pilot contract.</li>
+            <li>Cut dispute resolution overhead by &gt;50%.</li>
+            <li>Operate at 4× efficiency with same headcount.</li>
+            <li>Generate auditable event log per vehicle.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="metrics-table">
+          <thead>
+            <tr><th>Goal</th><th>Metric</th><th>Result</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Reduce retrieval friction</td><td>Avg retrieval time (tap → keys)</td><td><span class="result-pill">18mins (60% reduction)</span></td></tr>
+            <tr><td>Rebuild confidence</td><td>"Where's my car" reports</td><td><span class="result-pill">−60% panic reports</span></td></tr>
+            <tr><td>Admin assistance</td><td>Valets &amp; drivers complaints</td><td><span class="result-pill">-28% (Reduced)</span></td></tr>
+            <tr><td>Operational visibility</td><td>Live data points in admin</td><td><span class="result-pill">200+ live data points</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">03 / Research &amp; Insights</h2>
+      <p class="heavy-title" style="font-size: 1.8rem; margin-bottom: 32px;">I optimized for what valets actually do, not what they told us.</p>
+
+      <div class="block-grid fourcol" style="margin-bottom: 48px;">
+        <div class="block-entry">
+          <span class="meta-label" style="display: block; margin-bottom: 4px;">Field Shadowing</span>
+          <p style="font-size: 0.88rem;"><span class="placeholder">3 shifts</span> across 3 venues, peak &amp; off-peak.</p>
+        </div>
+        <div class="block-entry">
+          <span class="meta-label" style="display: block; margin-bottom: 4px;">Operator Interviews</span>
+          <p style="font-size: 0.88rem;"><span class="placeholder">5 interviews</span> with valets, drivers, admin.</p>
+        </div>
+        <div class="block-entry">
+          <span class="meta-label" style="display: block; margin-bottom: 4px;">User Journey</span>
+          <p style="font-size: 0.88rem;">Mapped end-to-end journey from booking to retrieval.</p>
+        </div>
+        <div class="block-entry">
+          <span class="meta-label" style="display: block; margin-bottom: 4px;">Usability (Maze)</span>
+          <p style="font-size: 0.88rem;"><span class="placeholder">6 participants</span> across 4 unmoderated rounds.</p>
+        </div>
+      </div>
+
+      <div class="block-grid threecol">
+        <div>
+          <span class="meta-label" style="display: block; margin-bottom: 8px;">Insight 01</span>
+          <p class="pull-quote" style="margin-bottom: 8px;">"Valets optimized for certainty over speed."</p>
+          <p class="body-text" style="font-size: 0.9rem;">Speed came from removing confirmation anxiety, not removing taps.</p>
+        </div>
+        <div>
+          <span class="meta-label" style="display: block; margin-bottom: 8px;">Insight 02</span>
+          <p class="pull-quote" style="margin-bottom: 8px;">"Customers calmed the moment they saw any status."</p>
+          <p class="body-text" style="font-size: 0.9rem;">Visible status reduced the panic irrespective of speed of retrieval.</p>
+        </div>
+        <div>
+          <span class="meta-label" style="display: block; margin-bottom: 8px;">Insight 03</span>
+          <p class="pull-quote" style="margin-bottom: 8px;">"Managers used Excel because dashboards lied."</p>
+          <p class="body-text" style="font-size: 0.9rem;">Legacy dashboards aggregated stale data. Managers trusted their spreadsheet because they controlled the refresh.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">04 / Design Direction</h2>
+      <p class="heavy-title" style="font-size: 1.8rem; margin-bottom: 24px;">Simplifying coordination during peak retrieval periods.</p>
+      <p class="body-text" style="margin-bottom: 32px;">
+        Research showed that most operational failures happened after events ended, when thousands of guests requested vehicles within a short time window. Staff struggled to coordinate retrievals, while customers had little visibility into wait times or vehicle status.
+      </p>
+
+      <div class="block-grid threecol">
+        <div class="block-entry">
+          <span class="meta-label" style="display: block; margin-bottom: 8px;">Key Problems</span>
+          <ul>
+            <li>No centralized view of active retrieval requests.</li>
+            <li>Manual coordination caused delays and duplicate work.</li>
+            <li>Customers had no visibility into pickup progress.</li>
+            <li>High post-event demand created bottlenecks.</li>
+          </ul>
+        </div>
+        <div class="block-entry">
+          <span class="meta-label" style="display: block; margin-bottom: 8px;">Design Priorities</span>
+          <ul>
+            <li>Reduce confusion during vehicle retrieval.</li>
+            <li>Improve coordination between valet teams.</li>
+            <li>Surface real-time status updates for customers.</li>
+            <li>Support high-volume event operations.</li>
+          </ul>
+        </div>
+        <div class="block-entry" style="background: #ffffff; border-color: var(--ink);">
+          <span class="meta-label" style="display: block; margin-bottom: 8px; color: var(--ink);">Product Direction</span>
+          <p style="font-size: 0.95rem;">The solution focused on creating a shared operational dashboard for valet staff and a simplified status experience for customers, helping both groups stay informed during peak retrieval periods.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">05 / Exploration &amp; Iteration</h2>
+      <p class="heavy-title" style="font-size: 1.8rem; margin-bottom: 32px;">Three concepts. One winner!</p>
+
+      <div class="concept-row">
+        <div class="concept-letter" style="color: var(--ink-mute);">A <span class="meta-label" style="display:block; font-size:0.65rem; margin-top:4px;">KILLED</span></div>
+        <div>
+          <h3>Chat-based dispatch.</h3>
+          <p style="font-size:0.9rem; color:var(--ink-soft);">A Slack-style channel where dispatchers messaged valets directly with retrieval requests.</p>
+        </div>
+        <div>
+          <span class="meta-label" style="display:block; margin-bottom:4px;">Why It Failed</span>
+          <p style="font-size:0.9rem;">Valets ran with phones, couldn't read or type. Speech-to-text failed in 90+ dB noise. Worse: preserved the "two screens, one truth" problem instead of solving it.</p>
+        </div>
+      </div>
+
+      <div class="concept-row">
+        <div class="concept-letter" style="color: var(--ink-mute);">B <span class="meta-label" style="display:block; font-size:0.65rem; margin-top:4px;">KILLED</span></div>
+        <div>
+          <h3>Customer self-locate map.</h3>
+          <p style="font-size:0.9rem; color:var(--ink-soft);">A live map showing exactly where the customer's car was parked, with walking directions.</p>
+        </div>
+        <div>
+          <span class="meta-label" style="display:block; margin-bottom:4px;">Why It Failed</span>
+          <p style="font-size:0.9rem;">Solved the wrong problem. Customers didn't want to walk to their car, they wanted it brought to them. Beautiful, but engineered around an unvalidated assumption. Killed at concept review.</p>
+        </div>
+      </div>
+
+      <div class="concept-row shipped">
+        <div class="concept-letter" style="color: var(--ink);">C <span class="meta-label" style="display:block; font-size:0.65rem; margin-top:4px; color: var(--ink);">SHIPPED</span></div>
+        <div>
+          <h3>Shared event log + role surfaces.</h3>
+          <p style="font-size:0.9rem; color:var(--ink-soft); font-weight: var(--weight-heavy);">One backend event stream. Three UIs (customer / valet / admin) each projecting the same truth differently.</p>
+        </div>
+        <div>
+          <span class="meta-label" style="display:block; margin-bottom:4px; color: var(--ink);">Why It Won</span>
+          <p style="font-size:0.9rem;">Solved coordination at the data layer, not the UI layer. Every other problem reduced to "is the log right?" a question answerable with logs and tests. Scalable to future roles without redesign.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">06 / Final Solution</h2>
+      <p class="heavy-title" style="font-size: 1.8rem; margin-bottom: 24px;">Three surfaces. One log. Sub-2-second sync.</p>
+      <p class="body-text" style="margin-bottom: 32px;">
+        Each role gets a tool shaped to its environment, but every action writes to the same event log. The admin sees the same truth the valet just created, in the same second.
+      </p>
+
+      <div class="block-grid threecol">
+        <div class="block-entry">
+          <span class="meta-label" style="display: block; margin-bottom: 12px;">Admin Dashboard</span>
+          <img src="img/PMR_admindashboard.png" alt="Admin View" class="system-asset">
+          <h4 style="margin-top:16px; font-size:1rem;">The "What"</h4>
+          <p style="font-size: 0.88rem; margin-bottom:12px;">Managers needed audit-grade visibility across 26 screens and 200+ data points without losing the at-a-glance read for surge mode.</p>
+          <span class="meta-label" style="display: block; margin-bottom: 2px;">Behavior Change</span>
+          <p style="font-size: 0.88rem;">Managers stopped maintaining shadow spreadsheets. The dashboard became source of truth.</p>
+        </div>
+
+        <div class="block-entry">
+          <span class="meta-label" style="display: block; margin-bottom: 12px;">Valet App</span>
+          <img src="img/pmr/pmr-11.png" alt="Valet View" class="system-asset">
+          <h4 style="margin-top:16px; font-size:1rem;">The "What"</h4>
+          <p style="font-size: 0.88rem; margin-bottom:12px;">High-contrast UI with 64px hit targets and haptic confirmation. Designed for running, gloved hands, dead zones.</p>
+          <span class="meta-label" style="display: block; margin-bottom: 2px;">Behavior Change</span>
+          <p style="font-size: 0.88rem;">Intake cycles dropped to <span class="placeholder">43 seconds</span>; valets stopped re-confirming plates because confirmation became haptic.</p>
+        </div>
+
+        <div class="block-entry">
+          <span class="meta-label" style="display: block; margin-bottom: 12px;">Customer App</span>
+          <img src="img/pmr/pmr-10.png" alt="Customer View" class="system-asset">
+          <h4 style="margin-top:16px; font-size:1rem;">The "What"</h4>
+          <p style="font-size: 0.88rem; margin-bottom:12px;">Status visible by default, even when nothing was happening, the customer saw what was happening. Silence was the bug.</p>
+          <span class="meta-label" style="display: block; margin-bottom: 2px;">Behavior Change</span>
+          <p style="font-size: 0.88rem;">Retrieval became a one-tap action; panic calls dropped <span class="result-pill">60%</span>.</p>
+        </div>
+      </div>
+    </section>
+    <div class="showpiece-hero-frame">
+      <p class="heavy-title" style="font-size: 1.8rem; margin-bottom: 24px;">Customer app flow</p>
+      <img src="img/pmr/pmr-8.png" alt="Park My Ride comprehensive interface system responsive layout showpiece">
+    </div>
+    <section>
+      <h2 class="section-title">07 / Edge Cases Shipped</h2>
+      <p class="heavy-title" style="font-size: 1.8rem; margin-bottom: 24px;">Beyond the bare minimum</p>
+      <p class="body-text" style="margin-bottom: 32px;">
+        A pilot at a 65,000-seat stadium produces failure modes a workshop never will. Each of these shipped before the pilot and was observed in the wild.
+      </p>
+
+      <div class="block-grid fourcol">
+        <div class="block-entry">
+          <h4>The double-park.</h4>
+          <p style="font-size: 0.88rem; margin-bottom:12px;">Two valets accept the same retrieval inside 400ms. Event log resolves via monotonic timestamps; second valet sees "reassigned" immediately.</p>
+          <span class="meta-label">Race Condition</span>
+        </div>
+        <div class="block-entry">
+          <h4>Phone dies mid-shift.</h4>
+          <p style="font-size: 0.88rem; margin-bottom:12px;">Ticket lives on server, retrievable by plate. Manager-side recovery in 8 seconds. Built because it happened week one.</p>
+          <span class="meta-label">Device Loss</span>
+        </div>
+        <div class="block-entry">
+          <h4>Wrong car retrieved.</h4>
+          <p style="font-size: 0.88rem; margin-bottom:12px;">Plate mismatch triggers a hard-stop full-screen confirmation; logged critical and surfaced to admin in 2 seconds.</p>
+          <span class="meta-label">Liability Guard</span>
+        </div>
+        <div class="block-entry">
+          <h4>WiFi collapse.</h4>
+          <p style="font-size: 0.88rem; margin-bottom:12px;">Cached QRs valid offline 4 hours. Retrieval requests queue locally and fire on reconnect.</p>
+          <span class="meta-label">Network Failure</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">08 / Systems Thinking</h2>
+      <p class="heavy-title" style="font-size: 1.8rem; margin-bottom: 32px;">Built so the next role can plug in without a redesign.</p>
+
+      <div style="display:grid; grid-template-columns: 1fr; gap:32px; margin-bottom:40px;">
+        <div>
+          <span class="meta-label" style="display:block; margin-bottom:8px;">Multi-User Workflows</span>
+          <p class="body-text" style="margin-bottom:20px;">
+            Three roles, one source of truth. Success relied on the sub-2-second handshake between mobile field tools and live operational dashboards.
+          </p>
+          <div class="block-entry">
+            <span class="meta-label" style="display:block; margin-bottom:4px;">Scalable Data Handling</span>
+            <p style="font-size:0.9rem;">Discussed architectural shifts from Django to more efficient database handling to manage increased API load as event volume scales.</p>
+          </div>
+        </div>
+        <div>
+          <img src="img/PMR_Mob_Prototype.png" class="system-asset" alt="System Architecture">
+        </div>
+      </div>
+
+      <div class="block-grid threecol">
+        <div class="block-entry">
+          <h4 style="font-size:1rem;">Design System: Figma Tokens</h4>
+          <p style="font-size: 0.88rem;">Spacing, color, semantic warning states exported to JSON. Touch-target changes propagated to engineering specs without translation loss.</p>
+        </div>
+        <div class="block-entry">
+          <h4 style="font-size:1rem;">Component Logic</h4>
+          <p style="font-size: 0.88rem;">Built reusable "status surface" and "destructive-confirm" patterns. Adopted across all three surfaces, one component, three contexts.</p>
+        </div>
+        <div class="block-entry">
+          <h4 style="font-size:1rem;">Future Extensibility</h4>
+          <p style="font-size: 0.88rem;">Patterns generalize to concerts, sports, multi-event lots, and future roles (insurance auditor, venue ops) no new schema required.</p>
+        </div>
+        <div class="block-entry">
+          <h4 style="font-size:1rem;">Accessibility (WCAG 2.1 AA)</h4>
+          <p style="font-size: 0.88rem;">Field layouts pass AA contrast; 64px high-visibility interactive surfaces for quick, error-free taps on dark stadium lots.</p>
+        </div>
+        <div class="block-entry">
+          <h4 style="font-size:1rem;">State Management</h4>
+          <p style="font-size: 0.88rem;">Optimistic UI on the valet app with server-resolved reconciliation. Conflicts surface as state changes, never silent overwrites.</p>
+        </div>
+        <div class="block-entry">
+          <h4 style="font-size:1rem;">Cross-Platform Consistency</h4>
+          <p style="font-size: 0.88rem;">Same token system, same semantic states across iOS field tools and web admin. One mental model across roles.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">09 / Collaboration &amp; Tradeoffs</h2>
+      <p class="heavy-title" style="font-size: 1.8rem; margin-bottom: 24px;">The hard calls and what we gave up.</p>
+      <p class="body-text" style="margin-bottom: 32px;">
+        I led both UX and Scrum ceremonies. Trade-offs surfaced in standup, not retros and got resolved against the pilot deadline.
+      </p>
+
+      <div class="table-wrapper">
+        <table class="metrics-table">
+          <thead>
+            <tr><th>Constraint</th><th>Decision</th><th>What We Gave Up</th><th>Outcome</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Django realtime limits</td><td>Polling + targeted websocket on critical events</td><td>Full live-sync on non-critical UI</td><td>Sub-2s sync where it mattered; shipped on time</td></tr>
+            <tr><td>6-month pilot deadline</td><td>Cut vehicle inspection module from MVP</td><td>Liability surface area</td><td>Documented as P0 post-pilot; manual bridge in place</td></tr>
+            <tr><td>Ops wanted speed, finance wanted audit</td><td>Event log satisfies both: speed at UI, audit at data</td><td>Some duplicated logging effort</td><td>Both stakeholders signed off on pilot scope</td></tr>
+            <tr><td>Two designers, six engineers</td><td>Ran Scrum to keep design ahead of dev by one sprint</td><td>Some exploratory design time</td><td>Zero spec-blocked sprints across the project</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="block-entry" style="max-width: 500px;">
+        <span class="meta-label" style="display:block; margin-bottom:4px;">UX + Scrum Master</span>
+        <p style="font-size:0.9rem;">Holding both roles compressed the spec-to-ticket loop. JIRA ceremonies stayed in sync with Django velocity because the person grooming the backlog was the same person designing the screens.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">10 / Outcomes &amp; Impact</h2>
+      <p class="heavy-title" style="font-size: 1.8rem; margin-bottom: 32px;">Pilot results, and what they unlocked.</p>
+
+      <div style="display:grid; grid-template-columns:1fr; gap:32px;">
+        <div>
+          <span class="meta-label" style="display:block; margin-bottom:16px;">Quantitative</span>
+          <div class="block-grid threecol">
+            <div class="block-entry">
+              <span class="metric-val" style="font-size:2rem; display:block; margin-bottom:4px;">−60%</span>
+              <p style="font-size:0.88rem;">Parking panic reports during peak events.</p>
+            </div>
+            <div class="block-entry">
+              <span class="metric-val" style="font-size:2rem; display:block; margin-bottom:4px;">−42%</span>
+              <p style="font-size:0.88rem;">Ticket resolution time (dispute → resolved).</p>
+            </div>
+            <div class="block-entry">
+              <span class="metric-val" style="font-size:2rem; display:block; margin-bottom:4px;">200+</span>
+              <p style="font-size:0.88rem;">Live data points surfaced in the admin dashboard.</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <span class="meta-label" style="display:block; margin-bottom:16px;">Qualitative</span>
+          <div class="block-grid threecol">
+            <blockquote class="block-entry">
+              <p class="pull-quote">"Having access to data post event is very helpful to strategise for the next shift."</p>
+              <span class="meta-label">— Role, Admin</span>
+            </blockquote>
+            <blockquote class="block-entry">
+              <p class="pull-quote">"Instead of relying on radios, mobile app with personalized updates was refreshing."</p>
+              <span class="meta-label">— Valet, Pilot venue</span>
+            </blockquote>
+            <blockquote class="block-entry">
+              <p class="pull-quote">"The process was much less chaotic in this huge crowd, I could see my car is on the way and exit the building timely."</p>
+              <span class="meta-label">— Customer, post-pilot survey</span>
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">11 / Reflection</h2>
+      <p class="heavy-title" style="font-size: 1.8rem; margin-bottom: 32px;">What I'd do differently.</p>
+
+      <div class="block-grid fourcol">
+        <div class="block-entry">
+          <span class="meta-label" style="display:block; margin-bottom:8px;">What Worked</span>
+          <ul style="font-size:0.88rem;">
+            <li>Solving coordination at the data layer, not the UI layer.</li>
+            <li>Research and data backed decisions helped focus on the core friction points.</li>
+            <li>Maze testing for mobile apps and A/B testing for admin dashboard validated designs early.</li>
+          </ul>
+        </div>
+        <div class="block-entry">
+          <span class="meta-label" style="display:block; margin-bottom:8px;">What Didn't</span>
+          <ul style="font-size:0.88rem;">
+            <li>Spent too long on chat-dispatch before field-testing it in noise.</li>
+            <li>API bottleneck due to high refresh rate & realtime updates to multiple users.</li>
+            <li>Network dead zones in deep parking areas was not considered initially.</li>
+          </ul>
+        </div>
+        <div class="block-entry">
+          <span class="meta-label" style="display:block; margin-bottom:8px;">What I'd Improve</span>
+          <ul style="font-size:0.88rem;">
+            <li>Validate concepts in environment (noise, weather, dead zones) before next update.</li>
+            <li>Build dashboard refresh-rate guarantee into design spec, not eng spec.</li>
+            <li>Ship a smaller "trust loop" version first, even before unified log was ready.</li>
+          </ul>
+        </div>
+        <div class="block-entry">
+          <span class="meta-label" style="display:block; margin-bottom:8px;">Future Opportunities</span>
+          <ul style="font-size:0.88rem;">
+            <li>Vehicle inspection module (deferred from MVP).</li>
+            <li>Multi-venue zone-handoff for citywide event nights.</li>
+            <li>Insurance auditor role plugged into existing event log.</li>
+            <li>Predictive surge-mode triggered by ticketing API, not load.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 64px;">
+        <a href="index.html" class="btn-doc">
+          Back to Case Studies
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="doc-footer">
+    <span class="stamp">© 2026 SAI ANDEM — PORTFOLIO</span>
+    <div class="links">
+      <a href="https://www.linkedin.com/in/saia1/" target="_blank" rel="noreferrer">LINKEDIN</a>
+      <a href="mailto:andems1994@gmail.com">GMAIL</a>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

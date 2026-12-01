@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sai Andem | Airbnb Search, Discovery & Booking</title>
+  <meta name="description" content="Case study: Making stay search, filters and maps easier to navigate across mobile and web. Target 88% task completion, 6% relative booking conversion target." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --ink: #000000;
+      --ink-soft: #333331;
+      --ink-mute: #706f6c;
+      --border: #e3e1db;
+      --border-dashed: #e3e1db;
+
+      --font-family: "Inter", system-ui, -apple-system, sans-serif;
+      --weight-reg: 400;
+      --weight-heavy: 800;
+      --max-width: 800px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-family);
+      font-weight: var(--weight-reg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      padding: 0 24px;
+    }
+
+    .doc-container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 64px 0 120px 0;
+    }
+
+    @media (max-width: 768px) {
+      .doc-container { padding: 32px 0 80px 0; }
+    }
+
+    h1, h2, h3, h4 {
+      font-weight: var(--weight-heavy);
+      color: var(--ink);
+      letter-spacing: -0.03em;
+    }
+
+    .heavy-title {
+      font-size: clamp(2.2rem, 5.5vw, 3.4rem);
+      line-height: 1.1;
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-size: 0.75rem;
+      font-weight: var(--weight-heavy);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--ink);
+      margin-bottom: 32px;
+      margin-top: 80px;
+    }
+
+    .meta-label {
+      font-size: 0.75rem;
+      font-weight: var(--weight-heavy);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-mute);
+    }
+
+    .meta-value {
+      font-size: 0.85rem;
+      font-weight: var(--weight-reg);
+      color: var(--ink-soft);
+    }
+
+    .body-text {
+      font-size: 1rem;
+      font-weight: var(--weight-reg);
+      color: var(--ink-soft);
+      line-height: 1.6;
+    }
+
+    .lede {
+      font-size: 1.15rem;
+      color: var(--ink-soft);
+      line-height: 1.6;
+      margin-bottom: 32px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: opacity 0.15s ease;
+    }
+    a:hover { opacity: 0.75; }
+
+    .btn-doc {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: var(--weight-heavy);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 10px 18px;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--bg);
+      border-radius: 2px;
+    }
+    .btn-doc:hover {
+      background: transparent;
+      color: var(--ink);
+      opacity: 1;
+    }
+
+    header.letterhead {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 32px;
+      margin-bottom: 64px;
+    }
+    header.letterhead .identity {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    header.letterhead .identity .name {
+      font-weight: var(--weight-heavy);
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+    }
+    header.letterhead nav { display: flex; gap: 20px; }
+    header.letterhead nav a {
+      font-size: 0.75rem;
+      font-weight: var(--weight-heavy);
+      letter-spacing: 0.05em;
+      color: var(--ink-soft);
+    }
+
+    .hero-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      padding: 32px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 48px;
+    }
+    @media (min-width: 640px) {
+      .hero-meta-grid { grid-template-columns: repeat(5, 1fr); }
+    }
+
+    .placeholder {
+      font-size: 0.75rem;
+      font-weight: var(--weight-heavy);
+      text-transform: uppercase;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--ink);
+      padding: 2px 6px;
+      border-radius: 2px;
+    }
+
+    .block-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    @media (min-width: 640px) {
+      .block-grid.twocol { grid-template-columns: repeat(2, 1fr); }
+      .block-grid.threecol { grid-template-columns: repeat(3, 1fr); }
+      .block-grid.fourcol { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .block-entry {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      padding: 24px;
+      border-radius: 2px;
+    }
+    .block-entry h4 {
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+    }
+    .block-entry p, .block-entry ul {
+      font-size: 0.95rem;
+      color: var(--ink-soft);
+    }
+    .block-entry ul { list-style: none; }
+    .block-entry ul li::before {
+      content: "• ";
+      color: var(--ink-mute);
+    }
+
+    .concept-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      padding: 24px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      margin-bottom: 16px;
+      border-radius: 2px;
+    }
+    @media (min-width: 768px) {
+      .concept-row { grid-template-columns: 0.5fr 1.5fr 2fr; gap: 32px; }
+    }
+    .concept-row.shipped {
+      border: 1px solid var(--ink);
+    }
+    .concept-row .concept-letter {
+      font-size: 1.8rem;
+      font-weight: var(--weight-heavy);
+      line-height: 1;
+    }
+    .concept-row h3 { font-size: 1.15rem; margin-bottom: 4px; }
+
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--border);
+      background: #ffffff;
+      border-radius: 2px;
+      margin-bottom: 48px;
+    }
+    .metric-cell {
+      display: flex;
+      flex-direction: column;
+      padding: 24px;
+      text-align: center;
+    }
+    .metric-cell:not(:last-child) {
+      border-right: 1px solid var(--border);
+    }
+    .metric-val {
+      font-size: clamp(1.75rem, 4vw, 2.75rem);
+      font-weight: var(--weight-heavy);
+      color: var(--ink);
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+    .metric-lbl {
+      font-size: 0.65rem;
+      font-weight: var(--weight-heavy);
+      text-transform: uppercase;
+      color: var(--ink-mute);
+      margin-top: 8px;
+      letter-spacing: 0.05em;
+    }
+
+    .table-wrapper {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      border-radius: 2px;
+      overflow-x: auto;
+      margin-bottom: 32px;
+    }
+    table.metrics-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    table.metrics-table th, table.metrics-table td {
+      padding: 14px 18px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--border);
+    }
+    table.metrics-table th {
+      font-size: 0.7rem;
+      font-weight: var(--weight-heavy);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-mute);
+      background: var(--bg);
+    }
+    table.metrics-table tr:last-child td { border-bottom: none; }
+
+    .result-pill {
+      font-weight: var(--weight-heavy);
+      color: var(--ink);
+    }
+
+    .pull-quote {
+      font-size: 1.2rem;
+      font-weight: var(--weight-heavy);
+      letter-spacing: -0.02em;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+    blockquote.block-entry {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .screen-wireframe {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      padding: 16px;
+      border-radius: 2px;
+      margin-top: 12px;
+      margin-bottom: 16px;
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .doc-tag {
+      font-size: 0.7rem;
+      font-weight: var(--weight-heavy);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      color: var(--ink-soft);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 2px;
+    }
+
+    footer.doc-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 32px;
+      margin-top: 96px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    footer.doc-footer .stamp {
+      font-size: 0.75rem;
+      font-weight: var(--weight-heavy);
+      color: var(--ink-mute);
+    }
+    footer.doc-footer .links { display: flex; gap: 16px; }
+    footer.doc-footer .links a {
+      font-size: 0.75rem;
+      font-weight: var(--weight-heavy);
+      color: var(--ink-soft);
+    }
+  </style>
+</head>
+
+<body>
+<div class="doc-container">
+
+  <header class="letterhead">
+    <div class="identity">
+      <a class="name" href="index.html">Sai Andem</a>
+      <span class="meta-label" style="font-size: 0.65rem;">Product Designer</span>
+    </div>
+    <nav>
+      <a href="https://docs.google.com/document/d/11mbmvmlF0XOn64ct2BzqG0XQS5Y1xaYh/preview" target="_blank" rel="noreferrer">RESUME</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <span class="meta-label" style="color: var(--ink); margin-bottom: 8px; display: block;">Case Study / Airbnb Search, Discovery & Booking</span>
+      <h1 class="heavy-title">Making stay search, filters and maps easier to navigate.</h1>
+      <p class="lede">
+        Airbnb Search, Discovery and Booking Experience Optimization across mobile and web—helping guests find a suitable stay without friction while they search, filter, use the map, compare listings, and move toward booking.
+      </p>
+
+      <div class="block-entry" style="margin-bottom: 48px;">
+        <span class="meta-label" style="margin-bottom: 4px; display: block;">TL;DR</span>
+        <p style="font-size: 1rem;">
+          Large listing catalogs and varied travel preferences created friction when locating filters, navigating maps, comparing accommodations, and recovering from zero-result searches. I led end-to-end product design across mobile and web—from 15 research sessions and information architecture to reusable WCAG 2.2 components, Claude Code prototypes, Maze testing, and handoff—framed around two team targets (<span class="placeholder">Target, Not Confirmed</span> 88% task completion in prototype evaluations and <span class="placeholder">Target, Not Confirmed</span> 6% relative booking conversion lift).
+        </p>
+      </div>
+
+      <div class="hero-meta-grid">
+        <div>
+          <p class="meta-label">Role</p>
+          <p class="meta-value" style="font-weight: var(--weight-heavy);">Product Designer</p>
+        </div>
+        <div>
+          <p class="meta-label">Partners</p>
+          <p class="meta-value">Product Managers · UX Researchers · Software Engineers</p>
+        </div>
+        <div>
+          <p class="meta-label">Timeline</p>
+          <p class="meta-value">Aug 2025 – Present</p>
+        </div>
+        <div>
+          <p class="meta-label">Platform</p>
+          <p class="meta-value">Mobile & Web (Responsive)</p>
+        </div>
+        <div>
+          <p class="meta-label">Stack</p>
+          <p class="meta-value">Figma · FigJam · Claude Code · Maze · Dovetail AI · Amplitude · Jira</p>
+        </div>
+      </div>
+
+      <div class="metrics-strip">
+        <div class="metric-cell">
+          <span class="metric-val">88%</span>
+          <span class="metric-lbl">Target Task Completion (Maze)</span>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-val">+6%</span>
+          <span class="metric-lbl">Target Booking Lift (Relative)</span>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-val">15</span>
+          <span class="metric-lbl">Completed Research Sessions</span>
+        </div>
+      </div>
+
+      <div class="block-entry" style="margin-bottom: 48px;">
+        <span class="meta-label" style="display: block; margin-bottom: 8px;">Scope & Metric Transparency Note</span>
+        <p style="font-size: 0.9rem; margin-bottom: 8px;">
+          <strong>Scope:</strong> Destination search, filters for price, amenities and preferences, map discovery, listing exploration and comparison, availability feedback, and the path toward booking across responsive mobile and web interfaces.
+        </p>
+        <p style="font-size: 0.9rem;">
+          <strong>Targets vs. Results:</strong> The 88% task completion rate and 6% relative booking conversion lift are team targets, not confirmed results. Any numerical calculation examples (such as 25 participants × 4 tasks or 100,000 eligible users) are illustrative worked examples of how the metrics are defined.
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">01 / Problem Framing</h2>
+      <p class="heavy-title" style="font-size: 1.8rem; margin-bottom: 24px; max-width: 680px;">Guests could not find filters, or recover from zero results.</p>
+      <p class="body-text" style="margin-bottom: 32px;">
+        Airbnb offers a large number of listings across diverse budgets, locations, amenities, and travel preferences. When friction occurs during search, filtering, map exploration, or comparison, guests experience confusion, frustration, and booking abandonment—affecting both guest confidence and business outcomes.
+      </p>
+
+      <div class="block-grid fourcol">
+        <div class="block-entry">
+          <span class="meta-label" style="display: block; margin-bottom: 8px;">The Journey</span>
+          <h4>Chicago family trip scenario</h4>
+          <p style="font-size: 0.88rem;">A family plans a Chicago trip and wants an apartment within budget (e.g., under $200/night) with a kitchen and free parking. They enter destination, dates, and guests, then apply filters.</p>
+        </div>
+        <div class="block-entry">
+          <span class="meta-label" style="display: block; margin-bottom: 8px;">Filters</span>
+          <h4>Hard to locate & combine</h4>
+          <p style="font-size: 0.88rem;">Guests struggled to locate specific amenities and apply several filters within limited mobile screen space.</p>
+        </div>
+        <div class="block-entry">
+          <span class="meta-label" style="display: block; margin-bottom: 8px;">Map & Comparison</span>
+          <h4>Confusing map & hard trade-offs</h4>
+          <p style="font-size: 0.88rem;">Map navigation was confusing, and comparing different accommodations side by side was difficult.</p>
+        </div>
+        <div class="block-entry">
+          <span class="meta-label" style="display: block; margin-bottom: 8px;">Zero Results</span>
+          <h4>Dead ends without recovery</h4>
+          <p style="font-size: 0.88rem;">Conflicting filters returned nothing with no explanation of why or how to recover without starting over.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">02 / Objectives, Process & Success Metrics</h2>
+      <p class="heavy-title" style="font-size: 1.8rem; margin-bottom: 32px;">Aim, objective, nine-phase workflow, and how success is measured.</p>
+
+      <div class="block-grid twocol">
+        <div class="block-entry">
+          <span class="meta-label" style="display: block; margin-bottom: 12px;">Aim, Objective & Priority</span>
+          <ul>
+            <li><strong>Aim:</strong> Deliver a seamless, user-friendly accommodation discovery experience.</li>
+            <li><strong>Objective:</strong> Reduce usability friction, improve filter discoverability, and simplify navigation.</li>
+            <li><strong>Design Priority:</strong> Keep accessibility, responsiveness, and consistency across mobile and web.</li>
+          </ul>
+        </div>
+        <div class="block-entry">
+          <span class="meta-label" style="display: block; margin-bottom: 12px;">Targets & Measurement Rules</span>
+          <ul>
+            <li><strong>Task Completion Target (88%):</strong> Team target in prototype evaluations (not an industry benchmark), defined per task before testing.</li>
+            <li><strong>Booking Conversion Target (+6%):</strong> Relative improvement (e.g., 5.00% → 5.30%, or +0.3 percentage points).</li>
+            <li><strong>Design Role:</strong> Improves the experience supporting booking decisions; validated via controlled experimentation rather than funnel observation alone.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="metrics-table">
+          <thead>
+            <tr><th>Metric</th><th>Formula / Definition</th><th>Tool & Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Task Completion Rate</td><td>Completed tasks ÷ attempted tasks × 100 (success defined per task before testing)</td><td><span class="result-pill">Maze</span> · Target: 88% (not confirmed); read with misclicks, time, paths, and per-task scores</td></tr>
+            <tr><td>Booking Conversion</td><td>Users completing bookings ÷ eligible users entering the funnel × 100</td><td><span class="result-pill">Amplitude</span> · Target: +6% relative lift (not confirmed); requires A/B test for causality</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <span class="meta-label" style="display: block; margin-bottom: 12px;">End-to-End Process Across Nine Phases (Iterative Loop Across Phases 5–7)</span>
+      <div class="block-grid threecol">
+        <div class="block-entry">
+          <span class="meta-label">01 · Requirements</span>
+          <h4>Scope & UX metrics</h4>
+          <p style="font-size: 0.88rem;">Defined scope and UX success metrics with Product Managers in <strong>Jira</strong>.</p>
+        </div>
+        <div class="block-entry">
+          <span class="meta-label">02 · Research</span>
+          <h4>15 sessions & synthesis</h4>
+          <p style="font-size: 0.88rem;">Ran 15 sessions and surfaced recurring pain points using <strong>UserTesting</strong> and <strong>Dovetail AI</strong>.</p>
+        </div>
+        <div class="block-entry">
+          <span class="meta-label">03 · Planning</span>
+          <h4>Journeys, IA & flows</h4>
+          <p style="font-size: 0.88rem;">Mapped journeys, information architecture, task flows, and edge cases in <strong>FigJam</strong>.</p>
+        </div>
+        <div class="block-entry">
+          <span class="meta-label">04 · UI Design</span>
+          <h4>Hierarchy & layouts</h4>
+          <p style="font-size: 0.88rem;">Designed hierarchy, filter placement, cards, and navigation in <strong>Figma</strong>.</p>
+        </div>
+        <div class="block-entry">
+          <span class="meta-label">05 · Prototyping</span>
+          <h4>Three code iterations</h4>
+          <p style="font-size: 0.88rem;">Built interactive prototypes across three iterations using <strong>Claude Code</strong>.</p>
+        </div>
+        <div class="block-entry">
+          <span class="meta-label">06 · System</span>
+          <h4>Components & WCAG 2.2</h4>
+          <p style="font-size: 0.88rem;">Created reusable components and accessibility specs using <strong>Figma Auto Layout</strong> and <strong>WCAG 2.2</strong>.</p>
+        </div>
+        <div class="block-entry">
+          <span class="meta-label">07 · Testing</span>
+          <h4>Usability evaluation</h4>
+          <p style="font-size: 0.88rem;">Evaluated task completion, misclicks, and navigation paths in <strong>Maze</strong>.</p>
+        </div>
+        <div class="block-entry">
+          <span class="meta-label">08 · Handoff</span>
+          <h4>Specs & build alignment</h4>
+          <p style="font-size: 0.88rem;">Shared specs and coordinated implementation via <strong>Figma Dev Mode</strong> and <strong>Jira</strong>.</p>
+        </div>
+        <div class="block-entry">
+          <span class="meta-label">09 · Performance</span>
+          <h4>Funnel & drop-off</h4>
+          <p style="font-size: 0.88rem;">Analyzed funnels and drop-offs in <strong>Amplitude</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">03 / Research & Insights</h2>
+      <p class="heavy-title" style="font-size: 1.8rem; margin-bottom: 32px;">15 sessions replaced assumptions with evidence.</p>
+
+      <div class="block-grid fourcol" style="margin-bottom: 40px;">
+        <div class="block-entry">
+          <span class="meta-label" style="display: block; margin-bottom: 4px;">Research Scope</span>
+          <p style="font-size: 0.88rem;"><span class="placeholder">15 Sessions</span> across interviews and usability studies. Qualitative—finds problems, not statistical prevalence.</p>
+        </div>
+        <div class="block-entry">
+          <span class="meta-label" style="display: block; margin-bottom: 4px;">Scenarios & Behavior</span>
+          <p style="font-size: 0.88rem;">Partnered with UX Researchers on objectives and realistic UserTesting tasks (e.g., Chicago apartment <$200/night, free parking, kitchen). Observed navigation, hesitation, confusion, and mis-selections.</p>
+        </div>
+        <div class="block-entry">
+          <span class="meta-label" style="display: block; margin-bottom: 4px;">Synthesis in Dovetail AI</span>
+          <p style="font-size: 0.88rem;">Tagged transcripts and notes; verified AI summaries against original recordings; ranked by frequency, severity, and business impact.</p>
+        </div>
+        <div class="block-entry">
+          <span class="meta-label" style="display: block; margin-bottom: 4px;">Recurring Themes</span>
+          <p style="font-size: 0.88rem;">Filter discoverability · Navigation friction · Information clarity · Property comparison.</p>
+        </div>
+      </div>
+
+      <div class="block-grid threecol">
+        <div>
+          <span class="meta-label" style="display: block; margin-bottom: 8px;">Theme 01 · Filter Discoverability</span>
+          <p class="pull-quote" style="margin-bottom: 8px;">"Recurring trouble locating amenities required grouped filters and higher mobile visibility."</p>
+          <p class="body-text" style="font-size: 0.9rem;">Guests struggled to find amenities and combine filters on small mobile screens, driving structured filter groups and upfront visibility.</p>
+        </div>
+        <div>
+          <span class="meta-label" style="display: block; margin-bottom: 8px;">Theme 02 · Navigation & Recovery</span>
+          <p class="pull-quote" style="margin-bottom: 8px;">"Friction peaked when applying filters, exploring maps/listings, or hitting zero results."</p>
+          <p class="body-text" style="font-size: 0.9rem;">Mapping the journey in FigJam showed dead-end zero-result states forced restarts instead of allowing single-filter adjustment.</p>
+        </div>
+        <div>
+          <span class="meta-label" style="display: block; margin-bottom: 8px;">Theme 03 · Clarity & Comparison</span>
+          <p class="pull-quote" style="margin-bottom: 8px;">"Guests needed fast scannability without losing progressive detail on the listing."</p>
+          <p class="body-text" style="font-size: 0.9rem;">Card density had to balance quick evaluation and cross-platform build efficiency against deeper property and availability details.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">04 / Design Direction & Information Architecture</h2>
+      <p class="heavy-title" style="font-size: 1.8rem; margin-bottom: 24px;">Mapping where guests got stuck, then restructuring IA and flows.</p>
+      <p class="body-text" style="margin-bottom: 32px;">
+        In FigJam, I mapped the journey—<em>Choose destination → Select dates → Add guests → Apply filters → Explore map and listings → Start booking</em>—highlighting friction at <strong>Apply filters</strong> and <strong>Explore map and listings</strong>. I reorganized filters around guest mental models rather than internal system structure, and designed task flows, decision points, alternative paths, and edge cases before high-fidelity UI, reviewing them with PMs and engineers.
+      </p>
+
+      <div class="block-grid threecol">
+        <div class="block-entry">
+          <span class="meta-label" style="display: block; margin-bottom: 8px;">Information Architecture</span>
+          <p style="font-size: 0.9rem;">Replaced one unstructured filter list with <strong>six groups</strong> for lower cognitive load and progressive disclosure:</p>
+          <ul style="font-size: 0.88rem; margin-top: 8px;">
+            <li>Price</li>
+            <li>Property type</li>
+            <li>Rooms</li>
+            <li>Amenities</li>
+            <li>Accessibility</li>
+            <li>Booking preferences</li>
+          </ul>
+        </div>
+        <div class="block-entry">
+          <span class="meta-label" style="display: block; margin-bottom: 8px;">Task Flows & Edge Paths</span>
+          <ul>
+            <li>Mapped user actions, system responses, decision points, and alternative paths.</li>
+            <li>Evaluated navigation depth, interaction cost, and mobile/web consistency.</li>
+            <li>Designed zero-results recovery to preserve selections instead of restarting.</li>
+          </ul>
+        </div>
+        <div class="block-entry" style="background: #ffffff; border-color: var(--ink);">
+          <span class="meta-label" style="display: block; margin-bottom: 8px; color: var(--ink);">Cross-Functional Alignment</span>
+          <p style="font-size: 0.95rem;">Reviewed flows with Product Managers and engineers before high-fidelity design to confirm business requirements and technical feasibility, establishing the baseline for screens and prototype tests.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">05 / Key Design Decisions</h2>
+      <p class="heavy-title" style="font-size: 1.8rem; margin-bottom: 32px;">Three core decisions across mobile filters, cards, and zero results.</p>
+
+      <div class="concept-row shipped">
+        <div class="concept-letter" style="color: var(--ink);">D1 <span class="meta-label" style="display:block; font-size:0.65rem; margin-top:4px; color: var(--ink);">FILTERS</span></div>
+        <div>
+          <h3>Decision 1: How many filters to show on mobile</h3>
+          <p style="font-size:0.88rem; color:var(--ink-soft); margin-bottom:8px;"><strong>Option A — All on the page (Not chosen):</strong> Most visible, but crowds out listings and increases cognitive load.</p>
+          <p style="font-size:0.88rem; color:var(--ink-soft); margin-bottom:8px;"><strong>Option B — Chips plus panel (Chosen direction):</strong> Frequent filters up front, secondary options one tap away in an expandable panel.</p>
+          <p style="font-size:0.88rem; color:var(--ink-soft);"><strong>Option C — Full-screen (Explored):</strong> Room for everything, but pulls guests out of results.</p>
+        </div>
+        <div>
+          <span class="meta-label" style="display:block; margin-bottom:4px;">Why & Trade-off</span>
+          <p style="font-size:0.88rem; margin-bottom:8px;"><strong>Why:</strong> Amenity filters were hard to find and listings need screen space; frequent filters go up front with the rest in a panel.</p>
+          <p style="font-size:0.88rem; margin-bottom:8px;"><strong>Gave up:</strong> Showing every option at once (which the PM favored for visibility), balancing PM visibility goals, engineering complexity/responsiveness, and guest cognitive load.</p>
+          <p style="font-size:0.88rem;"><strong>How decided:</strong> Built layouts in Figma and proposed usability testing <span class="placeholder">[Result: Fill]</span>.</p>
+        </div>
+      </div>
+
+      <div class="concept-row shipped">
+        <div class="concept-letter" style="color: var(--ink);">D2 <span class="meta-label" style="display:block; font-size:0.65rem; margin-top:4px; color: var(--ink);">CARD</span></div>
+        <div>
+          <h3>Decision 2: What belongs on a property card</h3>
+          <p style="font-size:0.88rem; color:var(--ink-soft); margin-bottom:8px;"><strong>On the card:</strong> Images, price, ratings, and location first—avoiding clutter and excess build complexity.</p>
+          <p style="font-size:0.88rem; color:var(--ink-soft); margin-bottom:8px;"><strong>On the listing:</strong> Secondary details via progressive disclosure when a guest opens a listing.</p>
+          <p style="font-size:0.88rem; color:var(--ink-soft);"><strong>One reusable card:</strong> Built with Figma Auto Layout; behavior aligned with engineers in Dev Mode and Jira.</p>
+        </div>
+        <div>
+          <span class="meta-label" style="display:block; margin-bottom:4px;">Stakeholder Needs & Funnel Check</span>
+          <p style="font-size:0.88rem; margin-bottom:8px;"><strong>Balanced needs:</strong> Guests wanted detailed property info and easy filtering; business wanted engagement and conversion; engineering needed efficient mobile/web build.</p>
+          <p style="font-size:0.88rem;"><strong>Post-launch check:</strong> If guests view results without opening listings, test whether cards provide enough information (hierarchy, price clarity, images, relevance).</p>
+        </div>
+      </div>
+
+      <div class="concept-row shipped">
+        <div class="concept-letter" style="color: var(--ink);">D3 <span class="meta-label" style="display:block; font-size:0.65rem; margin-top:4px; color: var(--ink);">ZERO STATE</span></div>
+        <div>
+          <h3>Decision 3: Help guests recover from zero results</h3>
+          <p style="font-size:0.88rem; color:var(--ink-soft); margin-bottom:8px;"><strong>Option A — Generic (Not chosen):</strong> A dead end where guests do not know which filter to change.</p>
+          <p style="font-size:0.88rem; color:var(--ink-soft);"><strong>Option B — Recoverable (Chosen):</strong> Explains no exact match, preserves selections as removable chips, offers reset, and suggests broader criteria where backend data supports it.</p>
+        </div>
+        <div>
+          <span class="meta-label" style="display:block; margin-bottom:4px;">Case, Trade-off & Engineering Alignment</span>
+          <p style="font-size:0.88rem; margin-bottom:8px;"><strong>The case:</strong> Entire apartment at $100/night + pool + free parking + central location may yield zero results. For unavailable properties, state what changed and offer other dates or similar stays—never silently alter preferences.</p>
+          <p style="font-size:0.88rem; margin-bottom:8px;"><strong>Gave up:</strong> A single generic message; broader suggestions depend on backend data support.</p>
+          <p style="font-size:0.88rem;"><strong>With engineering:</strong> Documented expected system behavior and recovery actions so UI states match backend responses.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">06 / Final Solution & Three Prototyping Iterations</h2>
+      <p class="heavy-title" style="font-size: 1.8rem; margin-bottom: 24px;">Three key mobile screens and three code-backed iterations.</p>
+      <p class="body-text" style="margin-bottom: 32px;">
+        The core mobile screens pair essential listing scanability with grouped filtering and one-tap zero-results recovery, while adapting across responsive layouts and states (default, selected, loading, disabled, empty, error; long names, currencies, varying widths). <span class="placeholder">Placeholder — Replace With Own Figma Frames</span>
+      </p>
+
+      <div class="block-grid threecol" style="margin-bottom: 40px;">
+        <div class="block-entry">
+          <span class="meta-label" style="display: block; margin-bottom: 4px;">01 · Results</span>
+          <h4>Scannable listing feed</h4>
+          <div class="screen-wireframe">
+            <strong>Chicago · 4 guests</strong><br />
+            [Under $200] [Parking]<br />
+            • Loop loft — $185 · ★ 4.8<br />
+            • River flat — $160 · ★ 4.7<br />
+            • Park suite — $198 · ★ 4.9
+          </div>
+          <p style="font-size: 0.88rem;">Image, price, rating, and location lead for rapid evaluation without unnecessary scrolling; deeper details open progressively.</p>
+        </div>
+
+        <div class="block-entry">
+          <span class="meta-label" style="display: block; margin-bottom: 4px;">02 · Filters</span>
+          <h4>Grouped & accessible</h4>
+          <div class="screen-wireframe">
+            <strong>Filters</strong> · Price slider<br />
+            Amenities: [✓ Kitchen] [✓ Parking] [Pool]<br />
+            Property type: [Apartment] [House]<br />
+            <strong>[Show stays]</strong>
+          </div>
+          <p style="font-size: 0.88rem;">Organized into logical groups; selected states use checkmarks and labels rather than color alone.</p>
+        </div>
+
+        <div class="block-entry">
+          <span class="meta-label" style="display: block; margin-bottom: 4px;">03 · Zero Results</span>
+          <h4>Recoverable empty state</h4>
+          <div class="screen-wireframe">
+            <strong>No exact matches</strong><br />
+            [$100 max ×] [Pool ×] [Parking ×]<br />
+            Try removing one filter to see more stays.<br />
+            <strong>[Reset filters]</strong>
+          </div>
+          <p style="font-size: 0.88rem;">Keeps active selections as removable chips so guests can adjust one filter or reset in a tap instead of restarting.</p>
+        </div>
+      </div>
+
+      <span class="meta-label" style="display: block; margin-bottom: 12px;">Three Iterations Using Claude Code Prototypes</span>
+      <div class="block-grid threecol" style="margin-bottom: 24px;">
+        <div class="block-entry">
+          <span class="meta-label">Iteration 1 · Initial Design</span>
+          <h4>Validate the direction</h4>
+          <ul style="font-size: 0.88rem;">
+            <li>Turned research findings into design concepts and grouped filters around guest needs.</li>
+            <li>Built hi-fi mockups in Figma and an interactive prototype in Claude Code.</li>
+            <li>Gathered early feedback from PMs and UX Researchers.</li>
+          </ul>
+        </div>
+        <div class="block-entry">
+          <span class="meta-label">Iteration 2 · Refinement</span>
+          <h4>Reduce friction</h4>
+          <ul style="font-size: 0.88rem;">
+            <li>Refined filter placement and navigation.</li>
+            <li>Cut needless interactions on mobile and improved property info presentation.</li>
+            <li>Strengthened empty states for conflicting filters and unavailable stays.</li>
+          </ul>
+        </div>
+        <div class="block-entry">
+          <span class="meta-label">Iteration 3 · Final</span>
+          <h4>Quality and readiness</h4>
+          <ul style="font-size: 0.88rem;">
+            <li>Folded in usability testing feedback.</li>
+            <li>Refined components, responsive layouts, and WCAG 2.2 checks.</li>
+            <li>Completed engineering feasibility check and prepared handoff.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="block-grid twocol">
+        <div class="block-entry">
+          <span class="meta-label" style="display: block; margin-bottom: 8px;">How I Used Claude Code</span>
+          <p style="font-size: 0.9rem;">
+            Specified structure, interactions, and expected responses from Figma designs; built HTML, CSS, and JavaScript prototypes on mock data (simulating price sliders, amenity checkboxes, counts, resets, dynamic results, and boundary cases such as min price above max or zero matches). Reviewed logic, consistency, responsiveness, and accessibility, refining prompts when output drifted.
+          </p>
+        </div>
+        <div class="block-entry">
+          <span class="meta-label" style="display: block; margin-bottom: 8px;">Prototyping Boundaries</span>
+          <p style="font-size: 0.9rem;">
+            Used strictly for rapid prototyping and validation—experimental prototype code, never shipped as production software. Production code, security, backend integration, and performance remain engineering responsibilities.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">07 / Edge Cases Designed Before High-Fidelity</h2>
+      <p class="heavy-title" style="font-size: 1.8rem; margin-bottom: 24px;">Preventing dead ends without losing guest selections.</p>
+      <p class="body-text" style="margin-bottom: 32px;">
+        Documented exceptional scenarios in FigJam, built component states in Figma, simulated interactions in prototypes, and specified expected behavior and recovery actions with engineers so UI states match backend responses and remain accessible.
+      </p>
+
+      <div class="block-grid threecol">
+        <div class="block-entry">
+          <h4>Zero results</h4>
+          <p style="font-size: 0.88rem; margin-bottom:8px;">Explain nothing matches; keep filters, show removable chips, offer reset, and suggest broader criteria when supported by backend data.</p>
+          <span class="meta-label">Empty State</span>
+        </div>
+        <div class="block-entry">
+          <h4>Conflicting filters</h4>
+          <p style="font-size: 0.88rem; margin-bottom:8px;">Allow guests to adjust one filter instead of restarting the entire search.</p>
+          <span class="meta-label">Recovery Flow</span>
+        </div>
+        <div class="block-entry">
+          <h4>Unavailable properties</h4>
+          <p style="font-size: 0.88rem; margin-bottom:8px;">Explain the availability change and offer alternative dates or similar listings without silently editing preferences.</p>
+          <span class="meta-label">Availability</span>
+        </div>
+        <div class="block-entry">
+          <h4>Dates & changes</h4>
+          <p style="font-size: 0.88rem; margin-bottom:8px;">Invalid date ranges and changed travel dates documented in FigJam with expected system behavior.</p>
+          <span class="meta-label">Date Handling</span>
+        </div>
+        <div class="block-entry">
+          <h4>Loading & network errors</h4>
+          <p style="font-size: 0.88rem; margin-bottom:8px;">Loading failures and network errors documented with explicit recovery actions for engineering.</p>
+          <span class="meta-label">Resilience</span>
+        </div>
+        <div class="block-entry">
+          <h4>Content & UI states</h4>
+          <p style="font-size: 0.88rem; margin-bottom:8px;">Long property names, currency formats, and varying widths across default, selected, loading, disabled, empty, and error states.</p>
+          <span class="meta-label">Adaptability</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">08 / Design System & Accessibility (WCAG 2.2)</h2>
+      <p class="heavy-title" style="font-size: 1.8rem; margin-bottom: 24px;">Reusable components built for responsiveness and WCAG 2.2.</p>
+      <p class="body-text" style="margin-bottom: 32px;">
+        Created reusable components for property cards, buttons, filter chips, input fields, navigation, and feedback messages with variants for default, selected, disabled, focused, and error states, using Figma Auto Layout (hug, fill, and fixed sizing) and variables for color, spacing, and typography. Accessibility was integrated from the start—noting that Figma supports planning while real compliance requires testing the built product.
+      </p>
+
+      <div class="table-wrapper">
+        <table class="metrics-table">
+          <thead>
+            <tr><th>WCAG 2.2 Area</th><th>How I Applied It</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Contrast</td><td>AA contrast: 4.5:1 for normal text; 3:1 for large text and interactive boundaries</td></tr>
+            <tr><td>Target size</td><td>At least 24 × 24 CSS pixels, preferring larger touch targets where possible on mobile</td></tr>
+            <tr><td>Keyboard and focus</td><td>Logical keyboard order and visible focus indicators (plus documented screen reader & focus behavior)</td></tr>
+            <tr><td>Not color alone</td><td>Selected filters use checkmarks and labels rather than relying on color alone</td></tr>
+            <tr><td>Price sliders</td><td>Clear labels, keyboard support, announced values, and a numeric input alternative</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">09 / Constraints, Trade-offs & Handoff</h2>
+      <p class="heavy-title" style="font-size: 1.8rem; margin-bottom: 24px;">Balancing user needs, business goals, accessibility, and feasibility.</p>
+      <p class="body-text" style="margin-bottom: 32px;">
+        Partnered with PMs to prioritize by user impact, business importance, dependencies, and timeline—delivering core search, filters, and critical edge cases in Jira before secondary polish, sharing validated designs progressively, and pairing Dev Mode specs and behavior notes with design QA.
+      </p>
+
+      <div class="table-wrapper">
+        <table class="metrics-table">
+          <thead>
+            <tr><th>Constraint</th><th>How I Handled It</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Limited mobile screen space</td><td>Prioritized frequently used filters and organized secondary options</td></tr>
+            <tr><td>Conflicting search filters</td><td>Designed informative empty states and single-filter recovery options</td></tr>
+            <tr><td>Different user preferences</td><td>Used research evidence to prioritize common requirements</td></tr>
+            <tr><td>Mobile and web inconsistencies</td><td>Built reusable, responsive components with Auto Layout and variables</td></tr>
+            <tr><td>Accessibility requirements</td><td>Built WCAG 2.2 guidelines into design reviews and engineering specs</td></tr>
+            <tr><td>Design and engineering feasibility</td><td>Reviewed technical constraints with engineers before finalizing</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="block-grid twocol">
+        <div class="block-entry">
+          <span class="meta-label" style="display: block; margin-bottom: 8px;">Handoff & Design QA</span>
+          <ul>
+            <li><strong>Dev Mode:</strong> Layouts, spacing, typography, colors, component properties, variables, and assets.</li>
+            <li><strong>Behavior notes:</strong> Validation, loading, keyboard, focus, and responsive rules beyond static mockups.</li>
+            <li><strong>Jira & QA:</strong> Linked design specs with agreed acceptance criteria; verified built UI against Figma specs.</li>
+          </ul>
+        </div>
+        <div class="block-entry">
+          <span class="meta-label" style="display: block; margin-bottom: 8px;">Amplitude Funnel & Illustrative Math</span>
+          <p style="font-size: 0.9rem; margin-bottom: 8px;">
+            Tracks <em>(1) Starts a search → (2) Views results → (3) Opens a listing → (4) Starts a reservation → (5) Completes the booking</em>, reading optional filter usage separately and segmenting by device, new vs. returning users, and filter usage.
+          </p>
+          <p style="font-size: 0.88rem;">
+            <strong>Illustrative example (not a confirmed result):</strong> 100,000 eligible users; 5,000 bookings (5.00%) before vs. 5,300 bookings (5.30%) after = +0.3 percentage points (+6% relative lift, or +300 bookings).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">10 / Status, Validation Plan & Behavioral Stories</h2>
+      <p class="heavy-title" style="font-size: 1.8rem; margin-bottom: 32px;">What is done, what is a target, and how causality is tested.</p>
+
+      <div class="block-grid threecol" style="margin-bottom: 32px;">
+        <div class="block-entry">
+          <span class="meta-label" style="display: block; margin-bottom: 8px;">Done</span>
+          <ul style="font-size: 0.88rem;">
+            <li>15 research sessions</li>
+            <li>3 design iterations</li>
+            <li>Reusable components and responsive patterns</li>
+            <li>WCAG 2.2 review in designs</li>
+            <li>Specs handed to engineering in Dev Mode and Jira</li>
+          </ul>
+        </div>
+        <div class="block-entry">
+          <span class="meta-label" style="display: block; margin-bottom: 8px;">Targets, Not Results</span>
+          <ul style="font-size: 0.88rem;">
+            <li>88% task completion in prototype evaluations</li>
+            <li>6% relative improvement in booking conversion</li>
+            <li>Both are agreed team targets, not confirmed outcomes</li>
+          </ul>
+        </div>
+        <div class="block-entry">
+          <span class="meta-label" style="display: block; margin-bottom: 8px;">How It Gets Proven</span>
+          <ul style="font-size: 0.88rem;">
+            <li>Maze prototype results evaluated against the 88% target (including illustrative 25 participants × 4 tasks = 100 attempts; 88/100 = 88%, vs. 75% = +13 pts or +17.33% relative).</li>
+            <li>Post-launch controlled A/B test (control vs. redesign) accounting for seasonality, availability, pricing, traffic, sample size, and statistical significance.</li>
+            <li>Funnel analysis alone cannot prove cause.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="block-entry" style="margin-bottom: 32px;">
+        <span class="meta-label" style="display: block; margin-bottom: 6px;">Intended Business Benefits</span>
+        <div class="project-tags">
+          <span class="doc-tag">Higher booking conversion</span>
+          <span class="doc-tag">Less abandonment</span>
+          <span class="doc-tag">Better satisfaction</span>
+          <span class="doc-tag">Less development effort</span>
+          <span class="doc-tag">Better product decisions</span>
+          <span class="doc-tag">Brand trust</span>
+        </div>
+      </div>
+
+      <div class="block-grid twocol">
+        <blockquote class="block-entry">
+          <div>
+            <span class="meta-label" style="display: block; margin-bottom: 8px;">Behavioral Story · Negative Feedback</span>
+            <p class="pull-quote" style="font-size: 1.05rem; margin-bottom: 8px;">"Visually organized filters still needed too many steps for amenity selection."</p>
+            <p style="font-size: 0.88rem;"><strong>Action:</strong> Reviewed Maze observations and Dovetail findings, reworked task flows in FigJam, improved filter visibility, cut steps, clarified selected-filter feedback, and proposed another test.</p>
+          </div>
+          <span class="meta-label">— Lesson: Visual quality does not guarantee usability</span>
+        </blockquote>
+
+        <blockquote class="block-entry">
+          <div>
+            <span class="meta-label" style="display: block; margin-bottom: 8px;">Behavioral Story · Competing Priorities</span>
+            <p class="pull-quote" style="font-size: 1.05rem; margin-bottom: 8px;">"Research, redesign, prototyping, accessibility, testing, and handoff were interlinked."</p>
+            <p style="font-size: 0.88rem;"><strong>Action:</strong> Prioritized with the PM by impact, importance, dependencies, and timeline; tackled core search, filters, and critical edge cases first, shared validated designs early, and protected accessibility.</p>
+          </div>
+          <span class="meta-label">— Lesson: Progressive handoff keeps engineering unblocked</span>
+        </blockquote>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">11 / Retrospective & What Comes Next</h2>
+      <p class="heavy-title" style="font-size: 1.8rem; margin-bottom: 24px;">Lessons learned, one open item to fill, and future direction.</p>
+      <p class="body-text" style="margin-bottom: 32px;">
+        <strong>Long-term vision:</strong> Discovery that is more personalized, efficient, and accessible for different types of travelers.
+      </p>
+
+      <div class="block-grid threecol">
+        <div class="block-entry">
+          <span class="meta-label" style="display: block; margin-bottom: 8px;">What I Learned</span>
+          <ul style="font-size: 0.88rem;">
+            <li>Connect user needs to business objectives, not only visual design.</li>
+            <li>Visual quality does not guarantee usability.</li>
+            <li>Make decisions with evidence and present the rationale.</li>
+          </ul>
+        </div>
+        <div class="block-entry">
+          <span class="meta-label" style="display: block; margin-bottom: 8px;">What I Would Change</span>
+          <p style="font-size: 0.88rem;">
+            <span class="placeholder">[Fill: one real thing you would do differently, with why]</span>
+          </p>
+          <p style="font-size: 0.85rem; color: var(--ink-mute); margin-top: 8px;">
+            Also note open items flagged in the deck/notes: research session participant/device/moderation details <span class="placeholder">[Fill]</span> and Decision 1 usability test outcome <span class="placeholder">[Fill]</span>.
+          </p>
+        </div>
+        <div class="block-entry">
+          <span class="meta-label" style="display: block; margin-bottom: 8px;">What Comes Next</span>
+          <ul style="font-size: 0.88rem;">
+            <li>AI-powered conversational search</li>
+            <li>Personalized recommendations and smarter filter suggestions</li>
+            <li>Better map interactions and property comparison</li>
+            <li>Multilingual accessibility and continuous experimentation</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 64px;">
+        <a href="index.html" class="btn-doc">
+          Back to Case Studies
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="doc-footer">
+    <span class="stamp">© 2026 SAI ANDEM — PORTFOLIO</span>
+    <div class="links">
+      <a href="https://www.linkedin.com/in/andem1" target="_blank" rel="noreferrer">LINKEDIN</a>
+      <a href="mailto:saiandem09@gmail.com">GMAIL</a>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
